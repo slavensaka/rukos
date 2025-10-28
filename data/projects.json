@@ -1,0 +1,148 @@
+[
+  {
+    "slug": "corvus-pay",
+    "title_hr": "CorvusPay",
+    "title_en": "CorvusPay",
+    "description_hr": "Branding i vizualni identitet za fintech platformu.",
+    "description_en": "Branding and visual identity for fintech platform.",
+    "year": "2024",
+    "cover": "https://images.unsplash.com/photo-1634942537034-2531766767d1?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1634942537034-2531766767d1?w=1400&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "marra-cosmetics",
+    "title_hr": "Marra Cosmetics",
+    "title_en": "Marra Cosmetics",
+    "description_hr": "Dizajn pakovanja i branding za premium kozmetiku.",
+    "description_en": "Package design and branding for premium cosmetics.",
+    "year": "2024",
+    "cover": "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=1400&h=900&fit=crop",
+      "https://images.unsplash.com/photo-1617897903246-719242758050?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "adriatic-wine",
+    "title_hr": "Adriatic Wine",
+    "title_en": "Adriatic Wine",
+    "description_hr": "Dizajn etiketa za vinariju.",
+    "description_en": "Wine label design for winery.",
+    "year": "2024",
+    "cover": "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "craft-beer-label",
+    "title_hr": "Craft Beer Label",
+    "title_en": "Craft Beer Label",
+    "description_hr": "Serija etiketa za craft pivovaru.",
+    "description_en": "Series of labels for craft brewery.",
+    "year": "2023",
+    "cover": "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1608270586620-248524c67de9?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "hotel-riviera",
+    "title_hr": "Hotel Riviera",
+    "title_en": "Hotel Riviera",
+    "description_hr": "Vizualni identitet za boutique hotel.",
+    "description_en": "Visual identity for boutique hotel.",
+    "year": "2023",
+    "cover": "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "organic-honey",
+    "title_hr": "Organic Honey",
+    "title_en": "Organic Honey",
+    "description_hr": "Pakovanje za ekološki med.",
+    "description_en": "Packaging for organic honey.",
+    "year": "2023",
+    "cover": "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1471943311424-646960669fbc?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "coffee-roasters",
+    "title_hr": "Coffee Roasters",
+    "title_en": "Coffee Roasters",
+    "description_hr": "Branding za specialty coffee shop.",
+    "description_en": "Branding for specialty coffee shop.",
+    "year": "2023",
+    "cover": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "fashion-boutique",
+    "title_hr": "Fashion Boutique",
+    "title_en": "Fashion Boutique",
+    "description_hr": "Vizualni identitet za modni studio.",
+    "description_en": "Visual identity for fashion studio.",
+    "year": "2022",
+    "cover": "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "artisan-bakery",
+    "title_hr": "Artisan Bakery",
+    "title_en": "Artisan Bakery",
+    "description_hr": "Branding i pakovanje za pekarnicu.",
+    "description_en": "Branding and packaging for bakery.",
+    "year": "2022",
+    "cover": "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1509440159596-0249088772ff?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "jewelry-brand",
+    "title_hr": "Jewelry Brand",
+    "title_en": "Jewelry Brand",
+    "description_hr": "Luksuzni branding za nakit.",
+    "description_en": "Luxury branding for jewelry.",
+    "year": "2022",
+    "cover": "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "olive-oil",
+    "title_hr": "Olive Oil",
+    "title_en": "Olive Oil",
+    "description_hr": "Premium dizajn za maslinovo ulje.",
+    "description_en": "Premium olive oil packaging design.",
+    "year": "2022",
+    "cover": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=1400&h=900&fit=crop"
+    ]
+  },
+  {
+    "slug": "wellness-spa",
+    "title_hr": "Wellness Spa",
+    "title_en": "Wellness Spa",
+    "description_hr": "Branding za wellness centar.",
+    "description_en": "Branding for wellness center.",
+    "year": "2021",
+    "cover": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1000&h=700&fit=crop",
+    "media": [
+      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=1400&h=900&fit=crop"
+    ]
+  }
+]
