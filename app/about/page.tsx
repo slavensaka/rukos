@@ -11,6 +11,8 @@ export default function About() {
     message: ""
   });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
 
   const content = {
     hr: {
@@ -26,7 +28,9 @@ export default function About() {
       emailLabel: "Email Adresa *",
       messageLabel: "Poruka *",
       submitButton: "Pošalji",
-      thankYou: "Hvala! Molimo pričekajte do 48 sati za odgovor. :)"
+      submittingButton: "Šaljem...",
+      thankYou: "Hvala! Molimo pričekajte do 48 sati za odgovor. :)",
+      errorMessage: "Nešto je pošlo po krivu. Molimo pokušajte ponovno."
     },
     en: {
       title: "Studio",
@@ -41,17 +45,39 @@ export default function About() {
       emailLabel: "Email Address *",
       messageLabel: "Message *",
       submitButton: "Submit",
-      thankYou: "Thank you! Please allow up to 48 hours for reply. :)"
+      submittingButton: "Submitting...",
+      thankYou: "Thank you! Please allow up to 48 hours for reply. :)",
+      errorMessage: "Something went wrong. Please try again."
     }
   };
 
   const current = content[language];
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Here you would normally send the form data to your backend
-    setIsSubmitted(true);
-    setFormData({ name: "", email: "", message: "" });
+    setIsSubmitting(true);
+    setError("");
+
+    try {
+      const response = await fetch("https://formspree.io/f/mjkpwjog", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      if (response.ok) {
+        setIsSubmitted(true);
+        setFormData({ name: "", email: "", message: "" });
+      } else {
+        setError(current.errorMessage);
+      }
+    } catch (err) {
+      setError(current.errorMessage);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -85,6 +111,11 @@ export default function About() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6">
+                {error && (
+                  <div className="text-sm text-red-600 bg-red-50 border border-red-200 px-4 py-3">
+                    {error}
+                  </div>
+                )}
                 <div>
                   <label htmlFor="name" className="block text-sm mb-2">
                     {current.nameLabel}
@@ -132,9 +163,10 @@ export default function About() {
 
                 <button
                   type="submit"
-                  className="px-8 py-3 bg-black text-white text-sm font-normal hover:bg-gray-800 transition-colors"
+                  disabled={isSubmitting}
+                  className="px-8 py-3 bg-black text-white text-sm font-normal hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {current.submitButton}
+                  {isSubmitting ? current.submittingButton : current.submitButton}
                 </button>
               </form>
             )}
