@@ -1,0 +1,39 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model Project {
+  id            String   @id @default(cuid())
+  title         String
+  titleHr       String?
+  slug          String   @unique
+  description   String?  @db.Text
+  descriptionHr String?  @db.Text
+  coverImage    String
+  media         Json?
+  category      String?
+  year          String?
+  client        String?
+  featured      Boolean  @default(false)
+  archived      Boolean  @default(false)
+  order         Int      @default(1)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([slug])
+  @@index([featured])
+  @@index([archived])
+  @@index([order])
+}

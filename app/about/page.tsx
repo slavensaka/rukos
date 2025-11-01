@@ -88,7 +88,7 @@ export default function About() {
   };
 
   return (
-    <main className="min-h-screen pt-24 pb-20">
+    <main className="min-h-screen pb-20">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="max-w-3xl mx-auto">
           <h1 className="text-2xl font-normal mb-12 text-center">

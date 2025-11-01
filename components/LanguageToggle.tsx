@@ -7,10 +7,10 @@ export default function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className="flex gap-2 text-sm font-light">
+    <div className="flex gap-2 text-sm font-light leading-none items-center">
       <button
         onClick={() => setLanguage("hr")}
-        className={`relative px-2 py-1 transition-opacity ${
+        className={`relative transition-opacity leading-none ${
           language === "hr" ? "opacity-100" : "opacity-40 hover:opacity-60"
         }`}
       >
@@ -18,15 +18,15 @@ export default function LanguageToggle() {
         {language === "hr" && (
           <motion.div
             layoutId="language-indicator"
-            className="absolute bottom-0 left-0 right-0 h-px bg-black"
+            className="absolute -bottom-1 left-0 right-0 h-px bg-black"
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
           />
         )}
       </button>
-      <span className="opacity-40">/</span>
+      <span className="opacity-40 leading-none">/</span>
       <button
         onClick={() => setLanguage("en")}
-        className={`relative px-2 py-1 transition-opacity ${
+        className={`relative transition-opacity leading-none ${
           language === "en" ? "opacity-100" : "opacity-40 hover:opacity-60"
         }`}
       >
@@ -34,7 +34,7 @@ export default function LanguageToggle() {
         {language === "en" && (
           <motion.div
             layoutId="language-indicator"
-            className="absolute bottom-0 left-0 right-0 h-px bg-black"
+            className="absolute -bottom-1 left-0 right-0 h-px bg-black"
             transition={{ type: "spring", stiffness: 380, damping: 30 }}
           />
         )}

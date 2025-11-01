@@ -66,3 +66,12 @@ button {
 nextjs-portal {
   display: none !important;
 }
+
+/* Justify text in prose content */
+.project-description p,
+.project-description div,
+.prose p,
+.prose-sm p {
+  text-align: justify !important;
+  text-align-last: left !important;
+}

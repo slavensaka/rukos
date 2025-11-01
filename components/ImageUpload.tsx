@@ -1,0 +1,168 @@
+"use client";
+
+import { useCallback, useState } from 'react';
+import { useDropzone } from 'react-dropzone';
+import { FaUpload, FaTimes, FaImage } from 'react-icons/fa';
+
+interface ImageUploadProps {
+  images: string[];
+  onChange: (images: string[]) => void;
+  slug: string;
+  maxImages?: number;
+}
+
+export default function ImageUpload({
+  images,
+  onChange,
+  slug,
+  maxImages = 10,
+}: ImageUploadProps) {
+  const [uploading, setUploading] = useState(false);
+  const [error, setError] = useState('');
+
+  const onDrop = useCallback(
+    async (acceptedFiles: File[]) => {
+      if (images.length + acceptedFiles.length > maxImages) {
+        setError(`Maximum ${maxImages} images allowed`);
+        return;
+      }
+
+      setError('');
+      setUploading(true);
+
+      try {
+        const uploadPromises = acceptedFiles.map(async (file) => {
+          const formData = new FormData();
+          formData.append('file', file);
+          formData.append('slug', slug);
+
+          const response = await fetch('/api/upload', {
+            method: 'POST',
+            body: formData,
+          });
+
+          if (!response.ok) {
+            throw new Error('Upload failed');
+          }
+
+          const data = await response.json();
+          return data.url;
+        });
+
+        const uploadedUrls = await Promise.all(uploadPromises);
+        onChange([...images, ...uploadedUrls]);
+      } catch (err) {
+        setError('Failed to upload images');
+        console.error(err);
+      } finally {
+        setUploading(false);
+      }
+    },
+    [images, onChange, slug, maxImages]
+  );
+
+  const { getRootProps, getInputProps, isDragActive } = useDropzone({
+    onDrop,
+    accept: {
+      'image/*': ['.png', '.jpg', '.jpeg', '.gif', '.webp'],
+    },
+    multiple: true,
+    disabled: uploading || images.length >= maxImages,
+  });
+
+  const removeImage = async (index: number) => {
+    const imageToRemove = images[index];
+
+    // Call API to delete the physical file
+    try {
+      await fetch('/api/delete-image', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ imageUrl: imageToRemove }),
+      });
+    } catch (err) {
+      console.error('Failed to delete image file:', err);
+      // Continue anyway to remove from UI
+    }
+
+    const newImages = images.filter((_, i) => i !== index);
+    onChange(newImages);
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* Upload Zone */}
+      <div
+        {...getRootProps()}
+        className={`border-2 border-dashed rounded p-8 text-center cursor-pointer transition-colors ${
+          isDragActive
+            ? 'border-blue-500 bg-blue-50'
+            : 'border-gray-300 hover:border-gray-400'
+        } ${uploading || images.length >= maxImages ? 'opacity-50 cursor-not-allowed' : ''}`}
+      >
+        <input {...getInputProps()} />
+        <FaUpload className="mx-auto text-4xl text-gray-400 mb-4" />
+        {uploading ? (
+          <p className="text-sm text-gray-600">Uploading...</p>
+        ) : isDragActive ? (
+          <p className="text-sm text-blue-600">Drop images here...</p>
+        ) : (
+          <div>
+            <p className="text-sm text-gray-600 mb-2">
+              Drag & drop images here, or click to select
+            </p>
+            <p className="text-xs text-gray-400">
+              {images.length}/{maxImages} images uploaded
+            </p>
+          </div>
+        )}
+      </div>
+
+      {error && (
+        <div className="text-sm text-red-600 bg-red-50 border border-red-200 px-4 py-2 rounded">
+          {error}
+        </div>
+      )}
+
+      {/* Image Preview Grid */}
+      {images.length > 0 && (
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {images.map((imageUrl, index) => (
+            <div
+              key={index}
+              className="relative group aspect-square border border-gray-300 rounded overflow-hidden bg-gray-100"
+            >
+              <img
+                src={imageUrl}
+                alt={`Upload ${index + 1}`}
+                className="w-full h-full object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => removeImage(index)}
+                className="absolute top-2 right-2 bg-red-500 text-white p-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity hover:bg-red-600"
+                title="Remove image"
+              >
+                <FaTimes />
+              </button>
+              {index === 0 && (
+                <div className="absolute bottom-0 left-0 right-0 bg-black/60 text-white text-xs p-2 text-center">
+                  Cover Image
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {images.length === 0 && (
+        <div className="text-center py-8 text-gray-400">
+          <FaImage className="mx-auto text-6xl mb-4" />
+          <p className="text-sm">No images uploaded yet</p>
+        </div>
+      )}
+    </div>
+  );
+}
