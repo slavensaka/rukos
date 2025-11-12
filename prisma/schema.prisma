@@ -23,6 +23,7 @@ model Project {
   descriptionHr String?  @db.Text
   coverImage    String
   media         Json?
+  contentBlocks Json?
   category      String?
   year          String?
   client        String?

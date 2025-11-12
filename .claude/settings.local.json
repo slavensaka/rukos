@@ -31,7 +31,17 @@
       "Bash(ren:*)",
       "Bash(node scripts/sync-from-production.js:*)",
       "Bash(echo:*)",
-      "Bash(unset:*)"
+      "Bash(unset:*)",
+      "Bash(curl:*)",
+      "Bash(node scripts/create-random-post.js:*)",
+      "Bash(PGPASSWORD=03121986s psql:*)",
+      "Bash(node scripts/create-dog-posts.js:*)",
+      "Bash(node scripts/create-zpk-post.js:*)",
+      "Bash(node -e:*)",
+      "Bash(node -pe:*)",
+      "Bash(node scripts/test-supabase-query.js:*)",
+      "Bash(node scripts/create-zpk-via-supabase.js:*)",
+      "Bash(node scripts/update-zpk-correct-order.js:*)"
     ],
     "deny": [],
     "ask": []

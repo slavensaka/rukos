@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from 'react';
 import { FaTimes } from 'react-icons/fa';
-import RichTextEditor from '@/components/RichTextEditor';
+import ContentBuilder from '@/components/ContentBuilder';
 import ImageUpload from '@/components/ImageUpload';
-import { Project } from '@/lib/supabase';
+import { Project, ContentBlock } from '@/lib/supabase';
 
 interface ProjectFormModalProps {
   project: Project | null;
@@ -19,15 +19,14 @@ export default function ProjectFormModal({
     title: '',
     titleHr: '',
     slug: '',
-    description: '',
-    descriptionHr: '',
     category: '',
     year: new Date().getFullYear().toString(),
     client: '',
     featured: false,
     order: 1,
   });
-  const [images, setImages] = useState<string[]>([]);
+  const [contentBlocks, setContentBlocks] = useState<ContentBlock[]>([]);
+  const [coverImage, setCoverImage] = useState<string>('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
 
@@ -37,17 +36,44 @@ export default function ProjectFormModal({
         title: project.title,
         titleHr: project.titleHr || '',
         slug: project.slug,
-        description: project.description || '',
-        descriptionHr: project.descriptionHr || '',
         category: project.category || '',
         year: project.year || new Date().getFullYear().toString(),
         client: project.client || '',
         featured: project.featured,
         order: project.order,
       });
-      setImages(
-        Array.isArray(project.media) ? project.media : project.media ? [project.coverImage] : [project.coverImage]
-      );
+      setCoverImage(project.coverImage);
+
+      // Load content blocks or convert old format
+      if (project.contentBlocks && project.contentBlocks.length > 0) {
+        setContentBlocks(project.contentBlocks);
+      } else {
+        // Convert old format (description + media) to content blocks
+        const blocks: ContentBlock[] = [];
+
+        // Add description as first text block if exists
+        if (project.description) {
+          blocks.push({
+            id: `block-desc-${Date.now()}`,
+            type: 'text',
+            content: project.description,
+            contentHr: project.descriptionHr || '',
+          });
+        }
+
+        // Add media as image blocks
+        if (project.media && Array.isArray(project.media)) {
+          project.media.forEach((url, index) => {
+            blocks.push({
+              id: `block-img-${index}-${Date.now()}`,
+              type: 'image',
+              content: url,
+            });
+          });
+        }
+
+        setContentBlocks(blocks);
+      }
     }
   }, [project]);
 
@@ -82,18 +108,29 @@ export default function ProjectFormModal({
     e.preventDefault();
     setError('');
 
-    if (images.length === 0) {
-      setError('Please upload at least one image');
+    if (!coverImage) {
+      setError('Please upload a cover image');
+      return;
+    }
+
+    if (contentBlocks.length === 0) {
+      setError('Please add at least one content block');
       return;
     }
 
     setSaving(true);
 
     try {
+      // Extract all images from content blocks for media array
+      const mediaImages = contentBlocks
+        .filter(block => block.type === 'image' && block.content)
+        .map(block => block.content);
+
       const payload = {
         ...formData,
-        coverImage: images[0],
-        media: images,
+        coverImage,
+        media: mediaImages,
+        contentBlocks,
       };
 
       const url = project ? `/api/projects/${project.id}` : '/api/projects';
@@ -124,11 +161,9 @@ export default function ProjectFormModal({
   return (
     <div
       className="fixed inset-0 z-50 overflow-y-auto bg-black/50 flex items-start justify-center p-4"
-      onClick={onClose}
     >
       <div
         className="bg-white w-full max-w-4xl my-8 border border-gray-300"
-        onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
         <div className="flex items-center justify-between p-6 border-b border-gray-300">
@@ -204,45 +239,32 @@ export default function ProjectFormModal({
             </p>
           </div>
 
-          {/* Images */}
+          {/* Cover Image */}
           <div>
-            <label className="block text-sm mb-2">Images *</label>
+            <label className="block text-sm mb-2">Cover Image *</label>
             <ImageUpload
-              images={images}
-              onChange={setImages}
+              images={coverImage ? [coverImage] : []}
+              onChange={(images) => setCoverImage(images[0] || '')}
               slug={formData.slug || 'temp'}
-              maxImages={10}
+              maxImages={1}
             />
             <p className="text-xs text-gray-500 mt-2">
-              First image will be used as cover image
+              This image will be used as the thumbnail on the projects page
             </p>
           </div>
 
-          {/* Description English */}
+          {/* Content Blocks */}
           <div>
-            <label htmlFor="description" className="block text-sm mb-2">
-              Description (English)
+            <label className="block text-sm mb-2 font-medium">
+              Content Blocks (Images & Text) *
             </label>
-            <RichTextEditor
-              content={formData.description}
-              onChange={(content) =>
-                setFormData((prev) => ({ ...prev, description: content }))
-              }
-              placeholder="Write project description in English..."
-            />
-          </div>
-
-          {/* Description Croatian */}
-          <div>
-            <label htmlFor="descriptionHr" className="block text-sm mb-2">
-              Description (Croatian)
-            </label>
-            <RichTextEditor
-              content={formData.descriptionHr}
-              onChange={(content) =>
-                setFormData((prev) => ({ ...prev, descriptionHr: content }))
-              }
-              placeholder="Napišite opis projekta na hrvatskom..."
+            <p className="text-xs text-gray-500 mb-3">
+              Build your project content by adding image and text blocks. Arrange them in any order to create your desired layout.
+            </p>
+            <ContentBuilder
+              blocks={contentBlocks}
+              onChange={setContentBlocks}
+              slug={formData.slug || 'temp'}
             />
           </div>
 

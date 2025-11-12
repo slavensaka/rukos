@@ -11,6 +11,15 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 export const supabaseAdmin = createClient(supabaseUrl, supabaseServiceKey);
 
 // Database types
+export interface ContentBlock {
+  id: string;
+  type: 'image' | 'text';
+  content: string;
+  contentHr?: string;
+  caption?: string;
+  captionHr?: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -20,6 +29,7 @@ export interface Project {
   descriptionHr?: string | null;
   coverImage: string;
   media?: string[] | null;
+  contentBlocks?: ContentBlock[] | null;
   category?: string | null;
   year?: string | null;
   client?: string | null;

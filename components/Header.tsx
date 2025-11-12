@@ -13,7 +13,7 @@ export default function Header() {
       <div className="container mx-auto px-6 lg:px-12 h-20 flex justify-between items-center">
         <nav className="flex items-center gap-8">
           <Link href="/" className="text-sm font-normal leading-none hover:opacity-50 transition-opacity">
-            {language === "hr" ? "Brendovi" : "Brands"}
+            {language === "hr" ? "Projekti" : "Projects"}
           </Link>
           <Link href="/about" className="text-sm font-normal leading-none hover:opacity-50 transition-opacity">
             {language === "hr" ? "Studio" : "Studio"}

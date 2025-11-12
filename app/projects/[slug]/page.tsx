@@ -82,9 +82,15 @@ export default function ProjectPage({
   }
 
   const mediaArray = Array.isArray(project.media) ? project.media : [];
-  const imageSlides = mediaArray
-    .filter((url) => !url.endsWith(".mp4") && !url.endsWith(".webm"))
-    .map((src) => ({ src }));
+
+  // Get images for lightbox from content blocks or fallback to media array
+  const imageSlides = project.contentBlocks && project.contentBlocks.length > 0
+    ? project.contentBlocks
+        .filter((block) => block.type === 'image' && !block.content.endsWith(".mp4") && !block.content.endsWith(".webm"))
+        .map((block) => ({ src: block.content }))
+    : mediaArray
+        .filter((url) => !url.endsWith(".mp4") && !url.endsWith(".webm"))
+        .map((src) => ({ src }));
 
   const handleImageClick = (index: number) => {
     const imageIndex = mediaArray
@@ -100,57 +106,116 @@ export default function ProjectPage({
       <div className="container mx-auto px-6 lg:px-12">
         <div className="max-w-4xl mx-auto">
           <div className="mb-16 max-w-2xl mx-auto">
-            <h1 className="text-2xl font-normal mb-4 text-center">
+            <h1 className="text-2xl font-normal text-center">
               {language === "hr" ? (project.titleHr || project.title) : project.title}
             </h1>
-            {project.description && (
-              <div
-                className="text-sm text-gray-600 mb-2 prose prose-sm mx-auto project-description"
-                dangerouslySetInnerHTML={{
-                  __html: language === "hr" ? (project.descriptionHr || project.description) : project.description
-                }}
-              />
-            )}
-            <div className="flex gap-4 text-xs text-gray-500 justify-center">
-              {project.year && <span>{project.year}</span>}
-              {project.client && <span>Client: {project.client}</span>}
-              {project.category && <span>{project.category}</span>}
-            </div>
           </div>
 
-          <div className="space-y-12">
-            {mediaArray.length > 0 ? (
-              mediaArray.map((mediaUrl, index) => (
-                <div key={index}>
-                  {mediaUrl.endsWith(".mp4") || mediaUrl.endsWith(".webm") ? (
-                    <video
-                      src={mediaUrl}
-                      autoPlay
-                      loop
-                      muted
-                      playsInline
-                      className="w-full"
-                    />
+          {/* Content Blocks */}
+          <div className="space-y-6">
+            {project.contentBlocks && project.contentBlocks.length > 0 ? (
+              project.contentBlocks.map((block, index) => (
+                <div key={block.id || index}>
+                  {block.type === 'image' ? (
+                    <div>
+                      {block.content.endsWith(".mp4") || block.content.endsWith(".webm") ? (
+                        <video
+                          src={block.content}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full"
+                        />
+                      ) : (
+                        <img
+                          src={block.content}
+                          alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
+                          className="w-full cursor-pointer hover:opacity-90 transition-opacity"
+                          onClick={() => {
+                            // Find the index in images array
+                            const imageIndex = project.contentBlocks!
+                              .slice(0, index + 1)
+                              .filter(b => b.type === 'image' && !b.content.endsWith('.mp4') && !b.content.endsWith('.webm'))
+                              .length - 1;
+                            setLightboxIndex(imageIndex);
+                            setLightboxOpen(true);
+                          }}
+                        />
+                      )}
+                      {(block.caption || block.captionHr) && (
+                        <p className="text-xs text-gray-500 text-center mt-2 italic">
+                          {language === "hr" ? (block.captionHr || block.caption) : block.caption}
+                        </p>
+                      )}
+                      {/* Show project info below first image */}
+                      {index === 0 && (
+                        <div className="flex gap-4 text-xs text-gray-500 justify-center mt-6">
+                          {project.year && <span>{project.year}</span>}
+                          {project.client && <span>Client: {project.client}</span>}
+                          {project.category && <span>{project.category}</span>}
+                        </div>
+                      )}
+                    </div>
                   ) : (
-                    <img
-                      src={mediaUrl}
-                      alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
-                      className="w-full cursor-pointer hover:opacity-90 transition-opacity"
-                      onClick={() => handleImageClick(index)}
-                    />
+                    <div className="max-w-2xl mx-auto">
+                      <div
+                        className="text-sm leading-relaxed text-gray-700 prose prose-sm"
+                        dangerouslySetInnerHTML={{
+                          __html: language === "hr" ? (block.contentHr || block.content) : block.content
+                        }}
+                      />
+                    </div>
                   )}
                 </div>
               ))
             ) : (
-              <img
-                src={project.coverImage}
-                alt={language === "hr" ? (project.titleHr || project.title) : project.title}
-                className="w-full cursor-pointer hover:opacity-90 transition-opacity"
-                onClick={() => {
-                  setLightboxIndex(0);
-                  setLightboxOpen(true);
-                }}
-              />
+              // Fallback to old format (media array)
+              mediaArray.length > 0 ? (
+                <>
+                  {project.description && (
+                    <div className="max-w-2xl mx-auto mb-12">
+                      <div
+                        className="text-sm text-gray-600 prose prose-sm mx-auto project-description"
+                        dangerouslySetInnerHTML={{
+                          __html: language === "hr" ? (project.descriptionHr || project.description) : project.description
+                        }}
+                      />
+                    </div>
+                  )}
+                  {mediaArray.map((mediaUrl, index) => (
+                    <div key={index}>
+                      {mediaUrl.endsWith(".mp4") || mediaUrl.endsWith(".webm") ? (
+                        <video
+                          src={mediaUrl}
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          className="w-full"
+                        />
+                      ) : (
+                        <img
+                          src={mediaUrl}
+                          alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
+                          className="w-full cursor-pointer hover:opacity-90 transition-opacity"
+                          onClick={() => handleImageClick(index)}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <img
+                  src={project.coverImage}
+                  alt={language === "hr" ? (project.titleHr || project.title) : project.title}
+                  className="w-full cursor-pointer hover:opacity-90 transition-opacity"
+                  onClick={() => {
+                    setLightboxIndex(0);
+                    setLightboxOpen(true);
+                  }}
+                />
+              )
             )}
           </div>
 
