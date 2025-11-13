@@ -18,7 +18,7 @@ export default function Header() {
           <Link href="/about" className="text-sm font-normal leading-none hover:opacity-50 transition-opacity">
             {language === "hr" ? "Studio" : "Studio"}
           </Link>
-          <Link href="/about#contact" className="text-sm font-normal leading-none hover:opacity-50 transition-opacity">
+          <Link href="/contact" className="text-sm font-normal leading-none hover:opacity-50 transition-opacity">
             {language === "hr" ? "Kontakt" : "Connect"}
           </Link>
         </nav>
