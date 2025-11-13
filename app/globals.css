@@ -82,11 +82,13 @@ nextjs-portal {
   display: none !important;
 }
 
-/* Justify text in prose content */
+/* Center text in prose content */
 .project-description p,
 .project-description div,
+.project-description,
 .prose p,
-.prose-sm p {
-  text-align: justify !important;
-  text-align-last: left !important;
+.prose-sm p,
+.prose,
+.prose-sm {
+  text-align: center !important;
 }
