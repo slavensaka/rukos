@@ -41,7 +41,21 @@
       "Bash(node -pe:*)",
       "Bash(node scripts/test-supabase-query.js:*)",
       "Bash(node scripts/create-zpk-via-supabase.js:*)",
-      "Bash(node scripts/update-zpk-correct-order.js:*)"
+      "Bash(node scripts/update-zpk-correct-order.js:*)",
+      "Bash(node scripts/create-srce-post.js:*)",
+      "Bash(node scripts/create-unrestricted-post.js:*)",
+      "Bash(node scripts/create-karlovacko-post.js:*)",
+      "Bash(node scripts/create-markice-post.js:*)",
+      "Bash(node scripts/check-all-projects.js:*)",
+      "Bash(node scripts/create-karlovacko-via-supabase.js:*)",
+      "Bash(node scripts/create-markice-via-supabase.js:*)",
+      "Bash(node scripts/update-karlovacko-client.js:*)",
+      "Bash(node scripts/update-markice-client.js:*)",
+      "Bash(node scripts/add-clienthr-to-supabase.js:*)",
+      "Bash(node scripts/check-project-structure.js:*)",
+      "Bash(npm run build:*)",
+      "Bash(node scripts/test-markice-structure.js:*)",
+      "Bash(node scripts/test-karlovacko-structure.js:*)"
     ],
     "deny": [],
     "ask": []

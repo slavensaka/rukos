@@ -33,6 +33,7 @@ export interface Project {
   category?: string | null;
   year?: string | null;
   client?: string | null;
+  clientHr?: string | null;
   featured: boolean;
   archived: boolean;
   order: number;

@@ -51,14 +51,18 @@ export async function PUT(
         updatedAt: new Date().toISOString(),
       })
       .eq('id', id)
-      .select()
-      .single();
+      .select();
 
     if (error) {
-      return NextResponse.json({ error: error.message }, { status: 500 });
+      console.error('Update error:', error);
+      return NextResponse.json({ error: error.message, details: error }, { status: 500 });
     }
 
-    return NextResponse.json(data);
+    if (!data || data.length === 0) {
+      return NextResponse.json({ error: 'Project not found' }, { status: 404 });
+    }
+
+    return NextResponse.json(data[0]);
   } catch (error) {
     return NextResponse.json(
       { error: 'Internal server error' },

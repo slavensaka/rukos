@@ -27,6 +27,7 @@ model Project {
   category      String?
   year          String?
   client        String?
+  clientHr      String?
   featured      Boolean  @default(false)
   archived      Boolean  @default(false)
   order         Int      @default(1)

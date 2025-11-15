@@ -114,61 +114,67 @@ export default function ProjectPage({
           {/* Content Blocks */}
           <div className="space-y-6">
             {project.contentBlocks && project.contentBlocks.length > 0 ? (
-              project.contentBlocks.map((block, index) => (
-                <div key={block.id || index}>
-                  {block.type === 'image' ? (
-                    <div>
-                      {block.content.endsWith(".mp4") || block.content.endsWith(".webm") ? (
-                        <video
-                          src={block.content}
-                          autoPlay
-                          loop
-                          muted
-                          playsInline
-                          className="w-full"
-                        />
-                      ) : (
-                        <img
-                          src={block.content}
-                          alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
-                          className="w-full cursor-pointer hover:opacity-90 transition-opacity"
-                          onClick={() => {
-                            // Find the index in images array
-                            const imageIndex = project.contentBlocks!
-                              .slice(0, index + 1)
-                              .filter(b => b.type === 'image' && !b.content.endsWith('.mp4') && !b.content.endsWith('.webm'))
-                              .length - 1;
-                            setLightboxIndex(imageIndex);
-                            setLightboxOpen(true);
+              project.contentBlocks.map((block, index) => {
+                // Find the index of the first image block
+                const firstImageIndex = project.contentBlocks!.findIndex(b => b.type === 'image');
+                const isFirstImage = block.type === 'image' && index === firstImageIndex;
+
+                return (
+                  <div key={block.id || index}>
+                    {block.type === 'image' ? (
+                      <div>
+                        {block.content.endsWith(".mp4") || block.content.endsWith(".webm") ? (
+                          <video
+                            src={block.content}
+                            autoPlay
+                            loop
+                            muted
+                            playsInline
+                            className="w-full"
+                          />
+                        ) : (
+                          <img
+                            src={block.content}
+                            alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
+                            className="w-full cursor-pointer hover:opacity-90 transition-opacity"
+                            onClick={() => {
+                              // Find the index in images array
+                              const imageIndex = project.contentBlocks!
+                                .slice(0, index + 1)
+                                .filter(b => b.type === 'image' && !b.content.endsWith('.mp4') && !b.content.endsWith('.webm'))
+                                .length - 1;
+                              setLightboxIndex(imageIndex);
+                              setLightboxOpen(true);
+                            }}
+                          />
+                        )}
+                        {(block.caption || block.captionHr) && (
+                          <p className="text-xs text-gray-500 text-center mt-2 italic">
+                            {language === "hr" ? (block.captionHr || block.caption) : block.caption}
+                          </p>
+                        )}
+                        {/* Show project info below first image */}
+                        {isFirstImage && (
+                          <div className="flex gap-4 text-xs text-gray-500 justify-center mt-6">
+                            {project.year && <span>{project.year}</span>}
+                            {project.client && <span>{language === "hr" ? (project.clientHr || project.client) : project.client}</span>}
+                            {project.category && <span>{project.category}</span>}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <div className="max-w-2xl mx-auto">
+                        <div
+                          className="text-sm leading-relaxed text-gray-700 prose prose-sm"
+                          dangerouslySetInnerHTML={{
+                            __html: language === "hr" ? (block.contentHr || block.content) : block.content
                           }}
                         />
-                      )}
-                      {(block.caption || block.captionHr) && (
-                        <p className="text-xs text-gray-500 text-center mt-2 italic">
-                          {language === "hr" ? (block.captionHr || block.caption) : block.caption}
-                        </p>
-                      )}
-                      {/* Show project info below first image */}
-                      {index === 0 && (
-                        <div className="flex gap-4 text-xs text-gray-500 justify-center mt-6">
-                          {project.year && <span>{project.year}</span>}
-                          {project.client && <span>Client: {project.client}</span>}
-                          {project.category && <span>{project.category}</span>}
-                        </div>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="max-w-2xl mx-auto">
-                      <div
-                        className="text-sm leading-relaxed text-gray-700 prose prose-sm"
-                        dangerouslySetInnerHTML={{
-                          __html: language === "hr" ? (block.contentHr || block.content) : block.content
-                        }}
-                      />
-                    </div>
-                  )}
-                </div>
-              ))
+                      </div>
+                    )}
+                  </div>
+                );
+              })
             ) : (
               // Fallback to old format (media array)
               mediaArray.length > 0 ? (
