@@ -105,7 +105,7 @@ export default function ProjectPage({
     <main className="min-h-screen pb-20">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="max-w-4xl mx-auto">
-          <div className="mb-8 mt-4 md:mb-16 md:mt-0 max-w-2xl mx-auto">
+          <div className="mb-6 mt-2 md:mb-16 md:mt-0 max-w-2xl mx-auto">
             <h1 className="text-xl md:text-2xl font-normal text-center">
               {language === "hr" ? (project.titleHr || project.title) : project.title}
             </h1>
