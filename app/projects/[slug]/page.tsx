@@ -105,8 +105,8 @@ export default function ProjectPage({
     <main className="min-h-screen pb-20">
       <div className="container mx-auto px-6 lg:px-12">
         <div className="max-w-4xl mx-auto">
-          <div className="mb-16 max-w-2xl mx-auto">
-            <h1 className="text-2xl font-normal text-center">
+          <div className="mb-8 mt-4 md:mb-16 md:mt-0 max-w-2xl mx-auto">
+            <h1 className="text-xl md:text-2xl font-normal text-center">
               {language === "hr" ? (project.titleHr || project.title) : project.title}
             </h1>
           </div>
@@ -155,7 +155,7 @@ export default function ProjectPage({
                         )}
                         {/* Show project info below first image */}
                         {isFirstImage && (
-                          <div className="flex gap-4 text-xs text-gray-500 justify-center mt-6">
+                          <div className="flex flex-wrap gap-2 md:gap-4 text-xs text-gray-500 justify-center mt-4 md:mt-6">
                             {project.year && <span>{project.year}</span>}
                             {project.client && <span>{language === "hr" ? (project.clientHr || project.client) : project.client}</span>}
                             {project.category && <span>{project.category}</span>}
@@ -233,22 +233,22 @@ export default function ProjectPage({
             index={lightboxIndex}
           />
 
-          <div className="flex justify-between items-center mt-20 pt-8 border-t border-gray-200">
-            <div>
+          <div className="flex justify-between items-center gap-4 mt-12 md:mt-20 pt-6 md:pt-8 border-t border-gray-200">
+            <div className="flex-1 min-w-0">
               {prevProject && (
                 <Link
                   href={`/projects/${prevProject.slug}`}
-                  className="text-sm hover:opacity-50 transition-opacity"
+                  className="text-xs md:text-sm hover:opacity-50 transition-opacity block truncate"
                 >
                   ← {language === "hr" ? (prevProject.titleHr || prevProject.title) : prevProject.title}
                 </Link>
               )}
             </div>
-            <div>
+            <div className="flex-1 min-w-0 text-right">
               {nextProject && (
                 <Link
                   href={`/projects/${nextProject.slug}`}
-                  className="text-sm hover:opacity-50 transition-opacity"
+                  className="text-xs md:text-sm hover:opacity-50 transition-opacity block truncate"
                 >
                   {language === "hr" ? (nextProject.titleHr || nextProject.title) : nextProject.title} →
                 </Link>
@@ -258,8 +258,8 @@ export default function ProjectPage({
 
           {/* You may also like */}
           {relatedProjects.length > 0 && (
-            <div className="mt-20 pt-20 border-t border-gray-200">
-              <h2 className="text-xl font-normal mb-8">
+            <div className="mt-12 pt-12 md:mt-20 md:pt-20 border-t border-gray-200">
+              <h2 className="text-lg md:text-xl font-normal mb-6 md:mb-8">
                 {language === "hr" ? "Također bi vas moglo zanimati" : "You may also like"}
               </h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
