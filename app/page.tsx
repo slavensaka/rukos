@@ -49,10 +49,15 @@ export default function Home() {
     );
   }
 
-  // Helper to get thumbnail version of cover image
+  // Helper to get thumbnail versions of cover image
   const getThumbnailSrc = (coverImage: string) => {
     // Replace the extension with _thumb.extension
     return coverImage.replace(/\.(jpg|jpeg|png)$/i, (match, ext) => `_thumb.${ext}`);
+  };
+
+  const getWebPThumbnailSrc = (coverImage: string) => {
+    // Replace the extension with _thumb.webp
+    return coverImage.replace(/\.(jpg|jpeg|png)$/i, '_thumb.webp');
   };
 
   return (
@@ -61,24 +66,36 @@ export default function Home() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
           {projects.map((project, index) => {
             const thumbnailSrc = getThumbnailSrc(project.coverImage);
+            const webpSrc = getWebPThumbnailSrc(project.coverImage);
 
             return (
-              <Link key={project.slug} href={`/projects/${project.slug}`} className="group block relative">
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                className="group block relative"
+                aria-label={`View project: ${language === "hr" ? (project.titleHr || project.title) : project.title}`}
+              >
                 <div className="aspect-[940/529] overflow-hidden relative">
                   {project.coverImage && (
                     <>
-                      <img
-                        src={thumbnailSrc}
-                        alt={language === "hr" ? (project.titleHr || project.title) : project.title}
-                        width={800}
-                        height={450}
-                        loading={index < 4 ? "eager" : "lazy"}
-                        fetchPriority={index === 0 ? "high" : "auto"}
-                        decoding="async"
-                        className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
-                      />
+                      <picture>
+                        <source
+                          srcSet={webpSrc}
+                          type="image/webp"
+                        />
+                        <img
+                          src={thumbnailSrc}
+                          alt=""
+                          width={800}
+                          height={450}
+                          loading={index < 4 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
+                          decoding="async"
+                          className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
+                        />
+                      </picture>
                       <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                        <h2 className="text-white text-xl md:text-2xl font-normal text-center px-6">
+                        <h2 className="text-white text-xl md:text-2xl font-normal text-center px-6" aria-hidden="true">
                           {language === "hr" ? (project.titleHr || project.title) : project.title}
                         </h2>
                       </div>

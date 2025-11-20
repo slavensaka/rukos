@@ -4,7 +4,8 @@ const path = require('path');
 
 const PROJECTS_DIR = path.join(__dirname, '..', 'public', 'projects');
 const THUMB_WIDTH = 800; // Optimal width for homepage grid (2 columns)
-const QUALITY = 80;
+const QUALITY_JPEG = 80;
+const QUALITY_WEBP = 75; // WebP can use lower quality for same visual result
 
 async function createThumbnail(imagePath, projectFolder) {
   try {
@@ -12,33 +13,60 @@ async function createThumbnail(imagePath, projectFolder) {
     const thumbFilename = filename.replace(/\.(jpg|jpeg|png)$/i, '_thumb.$1');
     const thumbPath = path.join(PROJECTS_DIR, projectFolder, thumbFilename);
 
-    // Skip if thumbnail already exists
-    if (fs.existsSync(thumbPath)) {
-      console.log(`  ⏭️  Thumbnail already exists: ${thumbFilename}`);
-      return thumbPath;
-    }
+    // WebP thumbnail filename
+    const webpFilename = filename.replace(/\.(jpg|jpeg|png)$/i, '_thumb.webp');
+    const webpPath = path.join(PROJECTS_DIR, projectFolder, webpFilename);
 
     const image = sharp(imagePath);
     const metadata = await image.metadata();
 
-    await image
-      .resize(THUMB_WIDTH, null, {
-        fit: 'inside',
-        withoutEnlargement: true
-      })
-      .jpeg({
-        quality: QUALITY,
-        progressive: true,
-        mozjpeg: true
-      })
-      .toFile(thumbPath);
+    let jpegCreated = false;
+    let webpCreated = false;
 
-    const originalSize = fs.statSync(imagePath).size / 1024;
-    const thumbSize = fs.statSync(thumbPath).size / 1024;
-    const savings = ((originalSize - thumbSize) / originalSize * 100);
+    // Create JPEG thumbnail (fallback for older browsers)
+    if (!fs.existsSync(thumbPath)) {
+      await sharp(imagePath)
+        .resize(THUMB_WIDTH, null, {
+          fit: 'inside',
+          withoutEnlargement: true
+        })
+        .jpeg({
+          quality: QUALITY_JPEG,
+          progressive: true,
+          mozjpeg: true
+        })
+        .toFile(thumbPath);
 
-    console.log(`  ✓ Created: ${thumbFilename} (${thumbSize.toFixed(1)}KB, ${savings.toFixed(1)}% smaller)`);
-    return thumbPath;
+      const thumbSize = fs.statSync(thumbPath).size / 1024;
+      console.log(`  ✓ Created JPEG: ${thumbFilename} (${thumbSize.toFixed(1)}KB)`);
+      jpegCreated = true;
+    } else {
+      console.log(`  ⏭️  JPEG thumbnail exists: ${thumbFilename}`);
+    }
+
+    // Create WebP thumbnail (modern browsers)
+    if (!fs.existsSync(webpPath)) {
+      await sharp(imagePath)
+        .resize(THUMB_WIDTH, null, {
+          fit: 'inside',
+          withoutEnlargement: true
+        })
+        .webp({
+          quality: QUALITY_WEBP,
+          effort: 6 // Higher effort = better compression (0-6)
+        })
+        .toFile(webpPath);
+
+      const webpSize = fs.statSync(webpPath).size / 1024;
+      const jpegSize = fs.statSync(thumbPath).size / 1024;
+      const savings = ((jpegSize - webpSize) / jpegSize * 100);
+      console.log(`  ✓ Created WebP: ${webpFilename} (${webpSize.toFixed(1)}KB, ${savings.toFixed(1)}% smaller than JPEG)`);
+      webpCreated = true;
+    } else {
+      console.log(`  ⏭️  WebP thumbnail exists: ${webpFilename}`);
+    }
+
+    return { jpegCreated, webpCreated };
 
   } catch (error) {
     console.error(`  ❌ Error creating thumbnail for ${imagePath}:`, error.message);
@@ -58,10 +86,11 @@ async function processProject(projectFolder, coverImage) {
 }
 
 async function main() {
-  console.log('🖼️  Creating Thumbnails for Homepage');
-  console.log('=====================================\n');
+  console.log('🖼️  Creating Thumbnails for Homepage (JPEG + WebP)');
+  console.log('====================================================\n');
   console.log(`Thumbnail width: ${THUMB_WIDTH}px`);
-  console.log(`Quality: ${QUALITY}%\n`);
+  console.log(`JPEG Quality: ${QUALITY_JPEG}%`);
+  console.log(`WebP Quality: ${QUALITY_WEBP}%\n`);
 
   // List of projects and their cover images
   const projects = [
@@ -74,16 +103,21 @@ async function main() {
     { folder: 'organik', cover: 'Organic_viz_01.jpg' }
   ];
 
-  let totalCreated = 0;
+  let totalJpegCreated = 0;
+  let totalWebpCreated = 0;
 
   for (const project of projects) {
     console.log(`📁 Processing ${project.folder}...`);
     const result = await processProject(project.folder, project.cover);
-    if (result) totalCreated++;
+    if (result) {
+      if (result.jpegCreated) totalJpegCreated++;
+      if (result.webpCreated) totalWebpCreated++;
+    }
   }
 
   console.log('\n' + '='.repeat(50));
-  console.log(`✅ Created ${totalCreated} thumbnails`);
+  console.log(`✅ Created ${totalJpegCreated} JPEG thumbnails`);
+  console.log(`✅ Created ${totalWebpCreated} WebP thumbnails`);
   console.log('='.repeat(50));
 }
 

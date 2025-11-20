@@ -11,8 +11,10 @@ export default function LanguageToggle() {
       <button
         onClick={() => setLanguage("hr")}
         className={`relative transition-opacity leading-none ${
-          language === "hr" ? "opacity-100" : "opacity-40 hover:opacity-60"
+          language === "hr" ? "opacity-100" : "opacity-70 hover:opacity-85"
         }`}
+        aria-label="Switch to Croatian"
+        aria-pressed={language === "hr"}
       >
         HR
         {language === "hr" && (
@@ -23,12 +25,14 @@ export default function LanguageToggle() {
           />
         )}
       </button>
-      <span className="opacity-40 leading-none">/</span>
+      <span className="opacity-70 leading-none">/</span>
       <button
         onClick={() => setLanguage("en")}
         className={`relative transition-opacity leading-none ${
-          language === "en" ? "opacity-100" : "opacity-40 hover:opacity-60"
+          language === "en" ? "opacity-100" : "opacity-70 hover:opacity-85"
         }`}
+        aria-label="Switch to English"
+        aria-pressed={language === "en"}
       >
         EN
         {language === "en" && (
