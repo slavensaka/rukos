@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     optimizePackageImports: ['yet-another-react-lightbox'],
+    optimizeCss: true,
   },
 };
 
