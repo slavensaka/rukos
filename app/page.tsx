@@ -53,7 +53,7 @@ export default function Home() {
     <main className="min-h-screen pb-20">
       <div className="max-w-[1920px] mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
-          {projects.map((project) => (
+          {projects.map((project, index) => (
             <Link key={project.slug} href={`/projects/${project.slug}`} className="group block relative">
               <div className="aspect-[940/529] overflow-hidden relative">
                 {project.coverImage && (
@@ -61,6 +61,10 @@ export default function Home() {
                     <img
                       src={project.coverImage}
                       alt={language === "hr" ? (project.titleHr || project.title) : project.title}
+                      width={940}
+                      height={529}
+                      loading={index < 4 ? "eager" : "lazy"}
+                      decoding="async"
                       className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">

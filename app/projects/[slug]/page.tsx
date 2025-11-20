@@ -136,6 +136,10 @@ export default function ProjectPage({
                           <img
                             src={block.content}
                             alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
+                            width={1920}
+                            height={1080}
+                            loading={isFirstImage ? "eager" : "lazy"}
+                            decoding="async"
                             className="w-full cursor-pointer hover:opacity-90 transition-opacity"
                             onClick={() => {
                               // Find the index in images array
@@ -204,6 +208,10 @@ export default function ProjectPage({
                         <img
                           src={mediaUrl}
                           alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
+                          width={1920}
+                          height={1080}
+                          loading={index === 0 ? "eager" : "lazy"}
+                          decoding="async"
                           className="w-full cursor-pointer hover:opacity-90 transition-opacity"
                           onClick={() => handleImageClick(index)}
                         />
@@ -215,6 +223,10 @@ export default function ProjectPage({
                 <img
                   src={project.coverImage}
                   alt={language === "hr" ? (project.titleHr || project.title) : project.title}
+                  width={1920}
+                  height={1080}
+                  loading="eager"
+                  decoding="async"
                   className="w-full cursor-pointer hover:opacity-90 transition-opacity"
                   onClick={() => {
                     setLightboxIndex(0);
@@ -273,6 +285,10 @@ export default function ProjectPage({
                       <img
                         src={relatedProject.coverImage}
                         alt={language === "hr" ? (relatedProject.titleHr || relatedProject.title) : relatedProject.title}
+                        width={400}
+                        height={300}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
                       />
                     </div>
