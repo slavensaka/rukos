@@ -52,7 +52,7 @@ export default function Home() {
   // Helper to get thumbnail version of cover image
   const getThumbnailSrc = (coverImage: string) => {
     // Replace the extension with _thumb.extension
-    return coverImage.replace(/\.(jpg|jpeg|png)$/i, '_thumb.$1');
+    return coverImage.replace(/\.(jpg|jpeg|png)$/i, (match, ext) => `_thumb.${ext}`);
   };
 
   return (
