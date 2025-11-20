@@ -73,6 +73,7 @@ export default function Home() {
                         width={800}
                         height={450}
                         loading={index < 4 ? "eager" : "lazy"}
+                        fetchPriority={index === 0 ? "high" : "auto"}
                         decoding="async"
                         className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
                       />

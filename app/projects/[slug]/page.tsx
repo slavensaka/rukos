@@ -139,6 +139,7 @@ export default function ProjectPage({
                             width={1920}
                             height={1080}
                             loading={isFirstImage ? "eager" : "lazy"}
+                            fetchPriority={isFirstImage ? "high" : "auto"}
                             decoding="async"
                             className="w-full cursor-pointer hover:opacity-90 transition-opacity"
                             onClick={() => {
@@ -211,6 +212,7 @@ export default function ProjectPage({
                           width={1920}
                           height={1080}
                           loading={index === 0 ? "eager" : "lazy"}
+                          fetchPriority={index === 0 ? "high" : "auto"}
                           decoding="async"
                           className="w-full cursor-pointer hover:opacity-90 transition-opacity"
                           onClick={() => handleImageClick(index)}
@@ -226,6 +228,7 @@ export default function ProjectPage({
                   width={1920}
                   height={1080}
                   loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                   className="w-full cursor-pointer hover:opacity-90 transition-opacity"
                   onClick={() => {
