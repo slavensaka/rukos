@@ -100,7 +100,8 @@ async function main() {
     { folder: 'markice/slike', cover: 'HP_marke_Osijek_viz_01.jpg' },
     { folder: 'medvedgrad/slike', cover: 'Medvedgrad_viz_01.jpg' },
     { folder: 'karlovacko/slike', cover: 'Karlovacko_Radler_viz_01.jpg' },
-    { folder: 'organik', cover: 'Organic_viz_01.jpg' }
+    { folder: 'organik', cover: 'Organic_viz_01.jpg' },
+    { folder: 'sapat_dunava/slike', cover: 'Sapat_Dunava_viz_01.jpg' }
   ];
 
   let totalJpegCreated = 0;
