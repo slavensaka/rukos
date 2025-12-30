@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { FaLock } from 'react-icons/fa';
@@ -82,9 +84,6 @@ export default function AdminLogin() {
           </form>
         </div>
 
-        <div className="text-center mt-8 text-xs text-gray-500">
-          Default password: supreme123
-        </div>
       </div>
     </div>
   );
