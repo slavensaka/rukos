@@ -230,7 +230,7 @@ export default function ProjectFormModal({
               value={formData.slug}
               onChange={handleChange}
               required
-              pattern="[a-z0-9-]+"
+              pattern="[a-z0-9\-]+"
               className="w-full px-4 py-3 border border-gray-300 text-sm focus:outline-none focus:border-gray-500 transition-colors font-mono"
               placeholder="project-slug"
             />
