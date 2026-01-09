@@ -7,10 +7,10 @@ export default function LanguageToggle() {
   const { language, setLanguage } = useLanguage();
 
   return (
-    <div className="flex gap-2 text-sm font-light leading-none items-center">
+    <div className="flex gap-2 text-sm md:text-sm font-light leading-none items-center">
       <button
         onClick={() => setLanguage("hr")}
-        className={`relative transition-opacity leading-none ${
+        className={`relative transition-opacity leading-none min-h-[44px] md:min-h-0 flex items-center px-1 ${
           language === "hr" ? "opacity-100" : "opacity-70 hover:opacity-85"
         }`}
         aria-label="Switch to Croatian"
@@ -28,7 +28,7 @@ export default function LanguageToggle() {
       <span className="opacity-70 leading-none">/</span>
       <button
         onClick={() => setLanguage("en")}
-        className={`relative transition-opacity leading-none ${
+        className={`relative transition-opacity leading-none min-h-[44px] md:min-h-0 flex items-center px-1 ${
           language === "en" ? "opacity-100" : "opacity-70 hover:opacity-85"
         }`}
         aria-label="Switch to English"

@@ -1,0 +1,107 @@
+import { Metadata } from 'next';
+import Link from "next/link";
+import Image from 'next/image';
+import { Project } from "@/lib/supabase";
+import { organizationSchema, websiteSchema } from '@/lib/structuredData';
+
+export const revalidate = 60;
+
+export const metadata: Metadata = {
+  title: 'Portfolio — Studio Rukovanjski',
+  description: 'Explore our portfolio of visual identities, packaging design, and editorial projects. Independent graphic design studio based in Croatia.',
+  openGraph: {
+    title: 'Portfolio — Studio Rukovanjski',
+    description: 'Explore our portfolio of visual identities, packaging design, and editorial projects.',
+    url: 'https://rukos.vercel.app',
+    type: 'website',
+  },
+  alternates: {
+    canonical: 'https://rukos.vercel.app',
+    languages: {
+      'en': 'https://rukos.vercel.app',
+      'hr': 'https://rukos.vercel.app?lang=hr',
+    },
+  },
+};
+
+async function getProjects(): Promise<Project[]> {
+  try {
+    const baseUrl = process.env.NEXT_PUBLIC_BASE_URL || 'https://rukos.vercel.app';
+    const response = await fetch(`${baseUrl}/api/projects`, {
+      next: { revalidate: 60 },
+      cache: 'force-cache'
+    });
+
+    if (!response.ok) {
+      console.error('Failed to fetch projects');
+      return [];
+    }
+
+    return response.json();
+  } catch (error) {
+    console.error('Error fetching projects:', error);
+    return [];
+  }
+}
+
+export default async function Home() {
+  const projects = await getProjects();
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+
+      <main className="min-h-screen pb-20">
+        <h1 className="sr-only">
+          Studio Rukovanjski — Graphic Design Portfolio
+        </h1>
+
+        <div className="max-w-[1920px] mx-auto px-4">
+          {projects.length === 0 ? (
+            <div className="text-center py-20">
+              <p className="text-gray-600">No projects available at the moment.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-1">
+              {projects.map((project, index) => (
+                <Link
+                  key={project.slug}
+                  href={`/projects/${project.slug}`}
+                  className="group block relative"
+                >
+                  <article className="aspect-[940/529] overflow-hidden relative">
+                    {project.coverImage && (
+                      <>
+                        <Image
+                          src={project.coverImage}
+                          alt={`${project.title} — Visual identity and design project by Studio Rukovanjski`}
+                          fill
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          className="object-cover transition-all duration-300 group-hover:scale-105"
+                          priority={index < 4}
+                          quality={85}
+                        />
+                        <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
+                          <h2 className="text-white text-xl md:text-2xl font-normal text-center px-6">
+                            {project.title}
+                          </h2>
+                        </div>
+                      </>
+                    )}
+                  </article>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      </main>
+    </>
+  );
+}

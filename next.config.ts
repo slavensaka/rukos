@@ -24,7 +24,6 @@ const nextConfig: NextConfig = {
     optimizePackageImports: ['yet-another-react-lightbox'],
     optimizeCss: true,
   },
-  swcMinify: true,
 };
 
 export default nextConfig;

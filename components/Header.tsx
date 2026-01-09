@@ -12,58 +12,55 @@ export default function Header() {
     <header className="bg-white pt-2.5">
       <div className="container mx-auto px-6 lg:px-12">
         {/* Mobile Layout */}
-        <div className="md:hidden">
-          {/* Logo centered on top */}
-          <div className="flex justify-center py-3 border-b border-gray-100">
-            <Link href="/" className="text-base font-semibold tracking-tight leading-none hover:opacity-50 transition-opacity">
-              Studio Rukovanjski
+        <div className="md:hidden flex flex-col items-center py-3 space-y-3">
+          {/* Logo - larger and centered */}
+          <Link href="/" className="text-xl font-semibold tracking-tight leading-none hover:opacity-50 transition-opacity min-h-[44px] flex items-center">
+            Studio Rukovanjski
+          </Link>
+
+          {/* Navigation - centered */}
+          <nav className="flex items-center gap-6">
+            <Link href="/" className="text-base font-normal leading-none hover:opacity-50 transition-opacity min-h-[44px] flex items-center">
+              {language === "hr" ? "Projekti" : "Projects"}
             </Link>
-          </div>
+            <Link href="/about" className="text-base font-normal leading-none hover:opacity-50 transition-opacity min-h-[44px] flex items-center">
+              {language === "hr" ? "Studio" : "Studio"}
+            </Link>
+            <Link href="/contact" className="text-base font-normal leading-none hover:opacity-50 transition-opacity min-h-[44px] flex items-center">
+              {language === "hr" ? "Kontakt" : "Connect"}
+            </Link>
+          </nav>
 
-          {/* Navigation and social on bottom */}
-          <div className="flex justify-between items-center h-14">
-            <nav className="flex items-center gap-4">
-              <Link href="/" className="text-xs font-normal leading-none hover:opacity-50 transition-opacity">
-                {language === "hr" ? "Projekti" : "Projects"}
-              </Link>
-              <Link href="/about" className="text-xs font-normal leading-none hover:opacity-50 transition-opacity">
-                {language === "hr" ? "Studio" : "Studio"}
-              </Link>
-              <Link href="/contact" className="text-xs font-normal leading-none hover:opacity-50 transition-opacity">
-                {language === "hr" ? "Kontakt" : "Connect"}
-              </Link>
-            </nav>
-
-            <div className="flex items-center gap-3 leading-none">
-              <a
-                href="https://www.linkedin.com/company/studiorukovanjski"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-50 transition-opacity"
-                aria-label="LinkedIn"
-              >
-                <FaLinkedinIn size={14} />
-              </a>
-              <a
-                href="https://www.facebook.com/studiorukovanjski"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-50 transition-opacity"
-                aria-label="Facebook"
-              >
-                <FaFacebookF size={14} />
-              </a>
-              <a
-                href="https://instagram.com/studiorukovanjski"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-50 transition-opacity"
-                aria-label="Instagram"
-              >
-                <FaInstagram size={14} />
-              </a>
-              <LanguageToggle />
-            </div>
+          {/* Social icons + Language toggle - centered */}
+          <div className="flex items-center gap-4 leading-none">
+            <a
+              href="https://www.linkedin.com/company/studiorukovanjski"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-50 transition-opacity min-h-[44px] min-w-[44px] flex items-center justify-center"
+              aria-label="LinkedIn"
+            >
+              <FaLinkedinIn size={20} />
+            </a>
+            <a
+              href="https://www.facebook.com/studiorukovanjski"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-50 transition-opacity min-h-[44px] min-w-[44px] flex items-center justify-center"
+              aria-label="Facebook"
+            >
+              <FaFacebookF size={20} />
+            </a>
+            <a
+              href="https://instagram.com/studiorukovanjski"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:opacity-50 transition-opacity min-h-[44px] min-w-[44px] flex items-center justify-center"
+              aria-label="Instagram"
+            >
+              <FaInstagram size={20} />
+            </a>
+            <LanguageToggle />
           </div>
         </div>
 
