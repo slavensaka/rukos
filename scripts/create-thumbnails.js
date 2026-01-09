@@ -101,7 +101,10 @@ async function main() {
     { folder: 'medvedgrad/slike', cover: 'Medvedgrad_viz_01.jpg' },
     { folder: 'karlovacko/slike', cover: 'Karlovacko_Radler_viz_01.jpg' },
     { folder: 'organik', cover: 'Organic_viz_01.jpg' },
-    { folder: 'sapat_dunava/slike', cover: 'Sapat_Dunava_viz_01.jpg' }
+    { folder: 'sapat_dunava/slike', cover: 'Sapat_Dunava_viz_01.jpg' },
+    { folder: 'sljeme_maraton/slike', cover: 'Sljemenski_maraton_2021_01.jpg' },
+    { folder: 'union/slike', cover: 'Union_pivo_viz_01.jpg' },
+    { folder: 'terra_vinea/slike', cover: 'Konzum_Terra_Vinea_viz_01.jpg' }
   ];
 
   let totalJpegCreated = 0;
