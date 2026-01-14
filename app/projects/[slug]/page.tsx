@@ -109,6 +109,11 @@ export default function ProjectPage({
             <h1 className="text-xl md:text-2xl font-normal text-center">
               {language === "hr" ? (project.titleHr || project.title) : project.title}
             </h1>
+            {(project.description || project.descriptionHr) && (
+              <p className="text-sm md:text-base text-gray-600 text-center mt-2">
+                {language === "hr" ? (project.descriptionHr || project.description) : project.description}
+              </p>
+            )}
           </div>
 
           {/* Content Blocks */}
