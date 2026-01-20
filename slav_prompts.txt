@@ -1,0 +1,27 @@
+tu imas novi post za napraviti C:\wamp\www\rukos\public\projects\rida 
+napravi tocno isto kako pise u pdfovima. 
+nemoj mijenjati tekst i nista drugo, sve mora biti isto kao u pdf-u za hr i eng jezik. 
+Na lokalnom i na live server postavi taj novi post, 
+Provjeri da i thumbnail na pocetnoj stranici isto radi i prikazuje se korektno i da ne vraca 404 not found.
+I naravno optimiziraj slike sto su u postu u C:\wamp\www\rukos\public\projects\rida\slike kao sto je i za ostale napravljeno
+
+
+
+Act as a Senior Web Developer. I need you to create a new project post for "Rida" in the directory: C:\wamp\www\rukos\public\projects\rida
+TASKS:
+1. CONTENT: Read the provided PDFs (HR and ENG versions) in the project folder. Create the post content exactly as written. 
+   - DO NOT paraphrase or change a single word. 
+   - Maintain the exact structure for both languages (i18n).
+
+2. IMAGE OPTIMIZATION: Locate images in C:\wamp\www\rukos\public\projects\rida\slike. 
+   - Optimize them (resize/compress) to match the standard format used in previous projects (e.g., check ../existing-project/ for reference).
+   - Ensure file paths in the code are correct.
+
+3. HOME PAGE & THUMBNAIL: 
+   - Update the homepage/index to include the "Rida" project.
+   - Ensure the thumbnail points to the correct optimized image.
+   - VALIDATION: Run a local check to ensure no 404 errors for images or links.
+
+4. DEPLOYMENT: Once local version is verified, apply the changes to the live server environment.
+
+Check the existing project structure in C:\wamp\www\rukos\public\projects\ to ensure the 'rida' post follows the exact same HTML/Markdown/JSON schema as others.

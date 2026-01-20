@@ -87,7 +87,14 @@
       "Bash(npm ls:*)",
       "Bash(findstr:*)",
       "Bash(node scripts/add-terra-vinea-via-supabase.js:*)",
-      "Bash(node test-thumbnail-path.js)"
+      "Bash(node test-thumbnail-path.js)",
+      "Bash(ls:*)",
+      "Bash(node scripts/compress-pitroid-images.js:*)",
+      "Bash(node scripts/add-pitroid-via-supabase.js:*)",
+      "Bash(for i in 1 2 3 4 5 6 7)",
+      "Bash(do echo -n \"Pitroid_viz_0$i.jpg: \")",
+      "Bash(done)",
+      "Bash(git fetch:*)"
     ],
     "deny": [],
     "ask": []
