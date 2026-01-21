@@ -94,7 +94,10 @@
       "Bash(for i in 1 2 3 4 5 6 7)",
       "Bash(do echo -n \"Pitroid_viz_0$i.jpg: \")",
       "Bash(done)",
-      "Bash(git fetch:*)"
+      "Bash(git fetch:*)",
+      "Bash(node optimize-rida-images.js:*)",
+      "Bash(node update-rida-credits.js:*)",
+      "Bash(node update-rida-local.js:*)"
     ],
     "deny": [],
     "ask": []
