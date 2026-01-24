@@ -1,9 +1,9 @@
-tu imas novi post za napraviti C:\wamp\www\rukos\public\projects\rida 
+tu imas novi post za napraviti C:\wamp\www\rukos\public\projects\home_power 
 napravi tocno isto kako pise u pdfovima. 
 nemoj mijenjati tekst i nista drugo, sve mora biti isto kao u pdf-u za hr i eng jezik. 
 Na lokalnom i na live server postavi taj novi post, 
 Provjeri da i thumbnail na pocetnoj stranici isto radi i prikazuje se korektno i da ne vraca 404 not found.
-I naravno optimiziraj slike sto su u postu u C:\wamp\www\rukos\public\projects\rida\slike kao sto je i za ostale napravljeno
+I naravno optimiziraj slike sto su u postu u C:\wamp\www\rukos\public\projects\home_power\slike kao sto je i za ostale napravljeno
 
 
 

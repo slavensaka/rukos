@@ -47,3 +47,6 @@ prisma/migrations/
 
 # Image optimization backups
 *.backup
+
+# Project images and files (served via jsDelivr CDN)
+public/projects/

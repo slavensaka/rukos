@@ -97,7 +97,12 @@
       "Bash(git fetch:*)",
       "Bash(node optimize-rida-images.js:*)",
       "Bash(node update-rida-credits.js:*)",
-      "Bash(node update-rida-local.js:*)"
+      "Bash(node update-rida-local.js:*)",
+      "Bash(node optimize-home-power-images.js:*)",
+      "Bash(find:*)",
+      "Bash(for:*)",
+      "Bash(do echo \"Checking Home_Power_viz_$i.jpg...\")",
+      "Bash(du:*)"
     ],
     "deny": [],
     "ask": []
