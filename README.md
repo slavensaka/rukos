@@ -38,6 +38,4 @@ Edit `data/projects.json` and add images to `public/projects/[slug]/`
 
 The site supports HR/EN toggle in the header. Language preference is saved in localStorage.
 
-## Design Inspiration
-
-Minimalist design inspired by https://manasteriotti.com/
+# Trigger redeploy
