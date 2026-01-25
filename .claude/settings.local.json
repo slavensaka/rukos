@@ -102,7 +102,14 @@
       "Bash(find:*)",
       "Bash(for:*)",
       "Bash(do echo \"Checking Home_Power_viz_$i.jpg...\")",
-      "Bash(du:*)"
+      "Bash(du:*)",
+      "WebFetch(domain:rukos.vercel.app)",
+      "Bash(gh api:*)",
+      "WebFetch(domain:cdn.jsdelivr.net)",
+      "Bash(vercel env add:*)",
+      "Bash(vercel link:*)",
+      "Bash(vercel:*)",
+      "WebFetch(domain:rukos-p4kb9yx7b-slavs-projects-ea30eb54.vercel.app)"
     ],
     "deny": [],
     "ask": []

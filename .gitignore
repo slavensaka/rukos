@@ -50,3 +50,6 @@ prisma/migrations/
 
 # Project images and files (served via jsDelivr CDN)
 public/projects/
+
+.vercel
+.env*.local
