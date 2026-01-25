@@ -7,9 +7,9 @@ const CDN_COMMIT = 'de36bfe';
 const CDN_BASE = `https://cdn.jsdelivr.net/gh/slavensaka/rukos@${CDN_COMMIT}/public`;
 
 /**
- * Converts local image path to CDN URL for production, or returns local path for development
+ * Converts local image path to CDN URL
  * @param path - Image path (e.g., "/projects/home_power/slike/image.jpg")
- * @returns CDN URL in production, local path in development
+ * @returns CDN URL for project images
  */
 export function getImageUrl(path: string | null | undefined): string {
   if (!path) return '';
@@ -19,13 +19,9 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // For project images, use CDN (images are not deployed to Vercel)
-  // Only use local path if explicitly in development mode
+  // Always use CDN for project images (not deployed to Vercel)
   if (path.startsWith('/projects/')) {
-    const isDev = process.env.NODE_ENV === 'development';
-    if (!isDev) {
-      return `${CDN_BASE}${path}`;
-    }
+    return `${CDN_BASE}${path}`;
   }
 
   return path;
