@@ -19,31 +19,14 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // Only use local paths on localhost
-  // If window is undefined (SSR), default to CDN (production)
-  // If window exists, check if we're on localhost
-  const isLocalhost = typeof window !== 'undefined' && (
-    window.location.hostname === 'localhost' ||
-    window.location.hostname === '127.0.0.1' ||
-    window.location.hostname.startsWith('192.168.')
-  );
+  // Check if we're in development mode
+  const isDevelopment = process.env.NODE_ENV === 'development';
 
-  console.log('[getImageUrl]', {
-    path,
-    isLocalhost,
-    windowExists: typeof window !== 'undefined',
-    hostname: typeof window !== 'undefined' ? window.location.hostname : 'SSR'
-  });
-
-  // Use CDN for all non-localhost environments (including SSR)
-  if (!isLocalhost && path.startsWith('/projects/')) {
-    const cdnUrl = `${CDN_BASE}${path}`;
-    console.log('[getImageUrl] Returning CDN:', cdnUrl);
-    return cdnUrl;
+  // Use CDN for production, local paths for development
+  if (!isDevelopment && path.startsWith('/projects/')) {
+    return `${CDN_BASE}${path}`;
   }
 
-  // Return local path only for localhost
-  console.log('[getImageUrl] Returning local:', path);
   return path;
 }
 
