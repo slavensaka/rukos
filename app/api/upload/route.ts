@@ -27,8 +27,8 @@ export async function POST(request: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Create project directory if it doesn't exist
-    const projectDir = path.join(process.cwd(), 'public', 'projects', slug);
+    // Create project directory with 'slike' subfolder if it doesn't exist
+    const projectDir = path.join(process.cwd(), 'public', 'projects', slug, 'slike');
     await mkdir(projectDir, { recursive: true });
 
     // Generate unique filename (always .webp)
@@ -50,7 +50,7 @@ export async function POST(request: NextRequest) {
       .toFile(filepath);
 
     // Return public URL
-    const publicUrl = `/projects/${slug}/${filename}`;
+    const publicUrl = `/projects/${slug}/slike/${filename}`;
 
     return NextResponse.json({ url: publicUrl });
   } catch (error) {

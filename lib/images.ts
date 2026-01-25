@@ -19,8 +19,17 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // Always use CDN for project images (not deployed to Vercel)
+  // For project images
   if (path.startsWith('/projects/')) {
+    // On localhost, use local paths (images exist locally in public/projects/)
+    if (typeof window !== 'undefined') {
+      const hostname = window.location.hostname;
+      if (hostname === 'localhost' || hostname === '127.0.0.1') {
+        return path;
+      }
+    }
+
+    // On production (Vercel), use CDN (images not deployed to Vercel)
     return `${CDN_BASE}${path}`;
   }
 
