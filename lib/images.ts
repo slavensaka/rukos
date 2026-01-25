@@ -19,21 +19,21 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // Detect development environment
-  // During SSR: check NODE_ENV
-  // During client-side: check hostname
-  const isDevelopment = typeof window === 'undefined'
-    ? process.env.NODE_ENV === 'development'
-    : (window.location.hostname === 'localhost' ||
-       window.location.hostname === '127.0.0.1' ||
-       window.location.hostname.startsWith('192.168.'));
+  // Only use local paths on localhost
+  // If window is undefined (SSR), default to CDN (production)
+  // If window exists, check if we're on localhost
+  const isLocalhost = typeof window !== 'undefined' && (
+    window.location.hostname === 'localhost' ||
+    window.location.hostname === '127.0.0.1' ||
+    window.location.hostname.startsWith('192.168.')
+  );
 
-  // Use local paths in development, CDN in production
-  if (!isDevelopment && path.startsWith('/projects/')) {
+  // Use CDN for all non-localhost environments (including SSR)
+  if (!isLocalhost && path.startsWith('/projects/')) {
     return `${CDN_BASE}${path}`;
   }
 
-  // Return local path for development
+  // Return local path only for localhost
   return path;
 }
 
