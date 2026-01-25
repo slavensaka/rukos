@@ -28,12 +28,22 @@ export function getImageUrl(path: string | null | undefined): string {
     window.location.hostname.startsWith('192.168.')
   );
 
+  console.log('[getImageUrl]', {
+    path,
+    isLocalhost,
+    windowExists: typeof window !== 'undefined',
+    hostname: typeof window !== 'undefined' ? window.location.hostname : 'SSR'
+  });
+
   // Use CDN for all non-localhost environments (including SSR)
   if (!isLocalhost && path.startsWith('/projects/')) {
-    return `${CDN_BASE}${path}`;
+    const cdnUrl = `${CDN_BASE}${path}`;
+    console.log('[getImageUrl] Returning CDN:', cdnUrl);
+    return cdnUrl;
   }
 
   // Return local path only for localhost
+  console.log('[getImageUrl] Returning local:', path);
   return path;
 }
 
