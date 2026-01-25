@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { useState } from "react";
 import { Project } from "@/lib/supabase";
@@ -58,25 +57,19 @@ export default function ProjectClientContent({
                         className="w-full"
                       />
                     ) : (
-                      <div className="relative w-full aspect-[16/9]">
-                        <Image
-                          src={getImageUrl(block.content)}
-                          alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
-                          fill
-                          unoptimized
-                          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                          className="object-contain cursor-pointer hover:opacity-90 transition-opacity"
-                          onClick={() => {
-                            const imageIndex = project.contentBlocks!
-                              .slice(0, index + 1)
-                              .filter(b => b.type === 'image' && !b.content.endsWith('.mp4') && !b.content.endsWith('.webm'))
-                              .length - 1;
-                            setLightboxIndex(imageIndex);
-                            setLightboxOpen(true);
-                          }}
-                          quality={85}
-                        />
-                      </div>
+                      <img
+                        src={getImageUrl(block.content)}
+                        alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
+                        className="w-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
+                        onClick={() => {
+                          const imageIndex = project.contentBlocks!
+                            .slice(0, index + 1)
+                            .filter(b => b.type === 'image' && !b.content.endsWith('.mp4') && !b.content.endsWith('.webm'))
+                            .length - 1;
+                          setLightboxIndex(imageIndex);
+                          setLightboxOpen(true);
+                        }}
+                      />
                     )}
                     {(block.caption || block.captionHr) && (
                       <p className="text-xs text-gray-500 text-center mt-2 italic">
@@ -129,25 +122,19 @@ export default function ProjectClientContent({
                       className="w-full"
                     />
                   ) : (
-                    <div className="relative w-full aspect-[16/9]">
-                      <Image
-                        src={getImageUrl(mediaUrl)}
-                        alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
-                        fill
-                        unoptimized
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
-                        className="object-contain cursor-pointer hover:opacity-90 transition-opacity"
-                        onClick={() => {
-                          const imageIndex = mediaArray
-                            .slice(0, index + 1)
-                            .filter((url) => !url.endsWith(".mp4") && !url.endsWith(".webm"))
-                            .length - 1;
-                          setLightboxIndex(imageIndex);
-                          setLightboxOpen(true);
-                        }}
-                        quality={85}
-                      />
-                    </div>
+                    <img
+                      src={getImageUrl(mediaUrl)}
+                      alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
+                      className="w-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
+                      onClick={() => {
+                        const imageIndex = mediaArray
+                          .slice(0, index + 1)
+                          .filter((url) => !url.endsWith(".mp4") && !url.endsWith(".webm"))
+                          .length - 1;
+                        setLightboxIndex(imageIndex);
+                        setLightboxOpen(true);
+                      }}
+                    />
                   )}
                 </div>
               ))}
@@ -200,15 +187,11 @@ export default function ProjectClientContent({
                 href={`/projects/${relatedProject.slug}`}
                 className="group block"
               >
-                <article className="aspect-[4/3] bg-gray-100 relative overflow-hidden mb-3">
-                  <Image
+                <article className="aspect-[4/3] bg-gray-100 overflow-hidden mb-3">
+                  <img
                     src={getImageUrl(relatedProject.coverImage)}
                     alt={`${language === "hr" ? (relatedProject.titleHr || relatedProject.title) : relatedProject.title} — Related project`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
-                    className="object-cover transition-all duration-300 group-hover:scale-105"
-                    quality={75}
+                    className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
                   />
                 </article>
                 <h3 className="text-sm font-normal group-hover:opacity-50 transition-opacity">
