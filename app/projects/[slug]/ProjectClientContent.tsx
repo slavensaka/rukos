@@ -4,9 +4,18 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useState } from "react";
 import { Project } from "@/lib/supabase";
-import { getImageUrl } from "@/lib/images";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
+
+const CDN_BASE = 'https://cdn.jsdelivr.net/gh/slavensaka/rukos@de36bfe/public';
+
+// Inline helper to ensure CDN URLs are used
+function getCdnUrl(path: string): string {
+  if (!path) return '';
+  if (path.startsWith('http://') || path.startsWith('https://')) return path;
+  if (path.startsWith('/projects/')) return `${CDN_BASE}${path}`;
+  return path;
+}
 
 interface ProjectClientContentProps {
   project: Project;
@@ -30,10 +39,10 @@ export default function ProjectClientContent({
   const imageSlides = project.contentBlocks && project.contentBlocks.length > 0
     ? project.contentBlocks
         .filter((block) => block.type === 'image' && !block.content.endsWith(".mp4") && !block.content.endsWith(".webm"))
-        .map((block) => ({ src: getImageUrl(block.content) }))
+        .map((block) => ({ src: getCdnUrl(block.content) }))
     : mediaArray
         .filter((url) => !url.endsWith(".mp4") && !url.endsWith(".webm"))
-        .map((src) => ({ src: getImageUrl(src) }));
+        .map((src) => ({ src: getCdnUrl(src) }));
 
   return (
     <>
@@ -49,7 +58,7 @@ export default function ProjectClientContent({
                   <div>
                     {block.content.endsWith(".mp4") || block.content.endsWith(".webm") ? (
                       <video
-                        src={getImageUrl(block.content)}
+                        src={getCdnUrl(block.content)}
                         autoPlay
                         loop
                         muted
@@ -58,7 +67,7 @@ export default function ProjectClientContent({
                       />
                     ) : (
                       <img
-                        src={getImageUrl(block.content)}
+                        src={getCdnUrl(block.content)}
                         alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
                         className="w-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
                         onClick={() => {
@@ -114,7 +123,7 @@ export default function ProjectClientContent({
                 <div key={index}>
                   {mediaUrl.endsWith(".mp4") || mediaUrl.endsWith(".webm") ? (
                     <video
-                      src={getImageUrl(mediaUrl)}
+                      src={getCdnUrl(mediaUrl)}
                       autoPlay
                       loop
                       muted
@@ -123,7 +132,7 @@ export default function ProjectClientContent({
                     />
                   ) : (
                     <img
-                      src={getImageUrl(mediaUrl)}
+                      src={getCdnUrl(mediaUrl)}
                       alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
                       className="w-full object-contain cursor-pointer hover:opacity-90 transition-opacity"
                       onClick={() => {
@@ -146,7 +155,7 @@ export default function ProjectClientContent({
       <Lightbox
         open={lightboxOpen}
         close={() => setLightboxOpen(false)}
-        slides={imageSlides.length > 0 ? imageSlides : [{ src: getImageUrl(project.coverImage) }]}
+        slides={imageSlides.length > 0 ? imageSlides : [{ src: getCdnUrl(project.coverImage) }]}
         index={lightboxIndex}
       />
 
@@ -189,7 +198,7 @@ export default function ProjectClientContent({
               >
                 <article className="aspect-[4/3] bg-gray-100 overflow-hidden mb-3">
                   <img
-                    src={getImageUrl(relatedProject.coverImage)}
+                    src={getCdnUrl(relatedProject.coverImage)}
                     alt={`${language === "hr" ? (relatedProject.titleHr || relatedProject.title) : relatedProject.title} — Related project`}
                     className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"
                   />
