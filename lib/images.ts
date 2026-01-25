@@ -19,10 +19,10 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // Use CDN based on environment variable (NEXT_PUBLIC_USE_CDN=true for production)
-  const useCdn = process.env.NEXT_PUBLIC_USE_CDN === 'true';
+  // Use CDN on Vercel deployments (VERCEL env var is automatically set by Vercel)
+  const isVercel = process.env.VERCEL === '1';
 
-  if (useCdn && path.startsWith('/projects/')) {
+  if (isVercel && path.startsWith('/projects/')) {
     return `${CDN_BASE}${path}`;
   }
 
