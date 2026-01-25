@@ -63,6 +63,7 @@ export default function ProjectClientContent({
                           src={getImageUrl(block.content)}
                           alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
                           fill
+                          unoptimized
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
                           className="object-contain cursor-pointer hover:opacity-90 transition-opacity"
                           onClick={() => {
@@ -133,6 +134,7 @@ export default function ProjectClientContent({
                         src={getImageUrl(mediaUrl)}
                         alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
                         fill
+                        unoptimized
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
                         className="object-contain cursor-pointer hover:opacity-90 transition-opacity"
                         onClick={() => {
@@ -203,6 +205,7 @@ export default function ProjectClientContent({
                     src={getImageUrl(relatedProject.coverImage)}
                     alt={`${language === "hr" ? (relatedProject.titleHr || relatedProject.title) : relatedProject.title} — Related project`}
                     fill
+                    unoptimized
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
                     className="object-cover transition-all duration-300 group-hover:scale-105"
                     quality={75}
