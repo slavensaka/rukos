@@ -5,6 +5,7 @@ import { FaPlus, FaTrash, FaGripVertical, FaImage, FaAlignLeft, FaArrowUp, FaArr
 import RichTextEditor from './RichTextEditor';
 import ImageUpload from './ImageUpload';
 import { ContentBlock } from '@/lib/supabase';
+import { getImageUrl } from '@/lib/images';
 
 interface ContentBuilderProps {
   blocks: ContentBlock[];
@@ -208,7 +209,7 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
                 <div className="p-4">
                   {block.type === 'image' ? (
                     block.content ? (
-                      <img src={block.content} alt="" className="max-h-32 object-contain" />
+                      <img src={getImageUrl(block.content)} alt="" className="max-h-32 object-contain" />
                     ) : (
                       <div className="text-sm text-gray-500 italic">No image uploaded</div>
                     )

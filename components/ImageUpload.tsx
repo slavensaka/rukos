@@ -3,6 +3,7 @@
 import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
 import { FaUpload, FaTimes, FaImage } from 'react-icons/fa';
+import { getImageUrl } from '@/lib/images';
 
 interface ImageUploadProps {
   images: string[];
@@ -135,7 +136,7 @@ export default function ImageUpload({
               className="relative group aspect-square border border-gray-300 rounded overflow-hidden bg-gray-100"
             >
               <img
-                src={imageUrl}
+                src={getImageUrl(imageUrl)}
                 alt={`Upload ${index + 1}`}
                 className="w-full h-full object-cover"
               />
