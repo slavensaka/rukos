@@ -19,16 +19,21 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // Use NODE_ENV to detect production build
-  // In Next.js, NODE_ENV is 'production' for both build and runtime on Vercel
-  const isProduction = process.env.NODE_ENV === 'production';
+  // Detect development environment
+  // During SSR: check NODE_ENV
+  // During client-side: check hostname
+  const isDevelopment = typeof window === 'undefined'
+    ? process.env.NODE_ENV === 'development'
+    : (window.location.hostname === 'localhost' ||
+       window.location.hostname === '127.0.0.1' ||
+       window.location.hostname.startsWith('192.168.'));
 
-  // For production, convert local paths to CDN URLs
-  if (isProduction && path.startsWith('/projects/')) {
+  // Use local paths in development, CDN in production
+  if (!isDevelopment && path.startsWith('/projects/')) {
     return `${CDN_BASE}${path}`;
   }
 
-  // For development/localhost, return local path
+  // Return local path for development
   return path;
 }
 
