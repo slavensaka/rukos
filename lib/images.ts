@@ -19,11 +19,10 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // Check if we're in development mode
-  const isDevelopment = process.env.NODE_ENV === 'development';
+  // Use CDN based on environment variable (NEXT_PUBLIC_USE_CDN=true for production)
+  const useCdn = process.env.NEXT_PUBLIC_USE_CDN === 'true';
 
-  // Use CDN for production, local paths for development
-  if (!isDevelopment && path.startsWith('/projects/')) {
+  if (useCdn && path.startsWith('/projects/')) {
     return `${CDN_BASE}${path}`;
   }
 
