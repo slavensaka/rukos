@@ -17,6 +17,7 @@ import {
 } from 'react-icons/fa';
 import ProjectFormModal from './components/ProjectFormModal';
 import { Project } from '@/lib/supabase';
+import { getImageUrl } from '@/lib/images';
 
 export default function SupremeDashboard() {
   const [projects, setProjects] = useState<Project[]>([]);
@@ -251,7 +252,7 @@ export default function SupremeDashboard() {
                   onClick={() => handleEdit(project)}
                 >
                   <img
-                    src={project.coverImage}
+                    src={getImageUrl(project.coverImage)}
                     alt={project.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />

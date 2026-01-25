@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 import { useState } from "react";
 import { Project } from "@/lib/supabase";
+import { getImageUrl } from "@/lib/images";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
@@ -30,10 +31,10 @@ export default function ProjectClientContent({
   const imageSlides = project.contentBlocks && project.contentBlocks.length > 0
     ? project.contentBlocks
         .filter((block) => block.type === 'image' && !block.content.endsWith(".mp4") && !block.content.endsWith(".webm"))
-        .map((block) => ({ src: block.content }))
+        .map((block) => ({ src: getImageUrl(block.content) }))
     : mediaArray
         .filter((url) => !url.endsWith(".mp4") && !url.endsWith(".webm"))
-        .map((src) => ({ src }));
+        .map((src) => ({ src: getImageUrl(src) }));
 
   return (
     <>
@@ -49,7 +50,7 @@ export default function ProjectClientContent({
                   <div>
                     {block.content.endsWith(".mp4") || block.content.endsWith(".webm") ? (
                       <video
-                        src={block.content}
+                        src={getImageUrl(block.content)}
                         autoPlay
                         loop
                         muted
@@ -59,7 +60,7 @@ export default function ProjectClientContent({
                     ) : (
                       <div className="relative w-full aspect-[16/9]">
                         <Image
-                          src={block.content}
+                          src={getImageUrl(block.content)}
                           alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
                           fill
                           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
@@ -119,7 +120,7 @@ export default function ProjectClientContent({
                 <div key={index}>
                   {mediaUrl.endsWith(".mp4") || mediaUrl.endsWith(".webm") ? (
                     <video
-                      src={mediaUrl}
+                      src={getImageUrl(mediaUrl)}
                       autoPlay
                       loop
                       muted
@@ -129,7 +130,7 @@ export default function ProjectClientContent({
                   ) : (
                     <div className="relative w-full aspect-[16/9]">
                       <Image
-                        src={mediaUrl}
+                        src={getImageUrl(mediaUrl)}
                         alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} — Image ${index + 1}`}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 80vw, 1200px"
@@ -156,7 +157,7 @@ export default function ProjectClientContent({
       <Lightbox
         open={lightboxOpen}
         close={() => setLightboxOpen(false)}
-        slides={imageSlides.length > 0 ? imageSlides : [{ src: project.coverImage }]}
+        slides={imageSlides.length > 0 ? imageSlides : [{ src: getImageUrl(project.coverImage) }]}
         index={lightboxIndex}
       />
 
@@ -199,7 +200,7 @@ export default function ProjectClientContent({
               >
                 <article className="aspect-[4/3] bg-gray-100 relative overflow-hidden mb-3">
                   <Image
-                    src={relatedProject.coverImage}
+                    src={getImageUrl(relatedProject.coverImage)}
                     alt={`${language === "hr" ? (relatedProject.titleHr || relatedProject.title) : relatedProject.title} — Related project`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"

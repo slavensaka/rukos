@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { useEffect, useState } from "react";
 import { Project } from "@/lib/supabase";
+import { getImageUrl } from "@/lib/images";
 
 export default function Home() {
   const { language } = useLanguage();
@@ -65,7 +66,7 @@ export default function Home() {
                   {project.coverImage && (
                     <>
                       <img
-                        src={project.coverImage}
+                        src={getImageUrl(project.coverImage)}
                         alt=""
                         loading={index < 4 ? "eager" : "lazy"}
                         className="w-full h-full object-cover transition-all duration-300 group-hover:scale-105"

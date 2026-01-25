@@ -16,6 +16,7 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey, {
   }
 });
 
+// Local paths - will be converted to CDN URLs in production by lib/images.ts helper
 const projectData = {
   slug: "home_power",
   title: "Home Power Batteries",
