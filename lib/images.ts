@@ -19,12 +19,11 @@ export function getImageUrl(path: string | null | undefined): string {
     return path;
   }
 
-  // Check if we're on Vercel production (using window.location on client side)
-  const isProduction = typeof window !== 'undefined'
-    ? window.location.hostname.includes('vercel.app') || window.location.hostname === 'rukos.vercel.app'
-    : process.env.VERCEL_ENV === 'production';
+  // Use NODE_ENV to detect production build
+  // In Next.js, NODE_ENV is 'production' for both build and runtime on Vercel
+  const isProduction = process.env.NODE_ENV === 'production';
 
-  // For production (Vercel), convert local paths to CDN URLs
+  // For production, convert local paths to CDN URLs
   if (isProduction && path.startsWith('/projects/')) {
     return `${CDN_BASE}${path}`;
   }
