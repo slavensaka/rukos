@@ -49,7 +49,7 @@ prisma/migrations/
 *.backup
 
 # Project images and files (served via jsDelivr CDN)
-public/projects/
+#public/projects/
 
 .vercel
 .env*.local
