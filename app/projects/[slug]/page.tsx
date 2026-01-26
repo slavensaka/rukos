@@ -5,6 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { notFound } from "next/navigation";
 import { use, useEffect, useState } from "react";
 import { Project } from "@/lib/supabase";
+import { getImageUrl } from "@/lib/images";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 
@@ -87,10 +88,10 @@ export default function ProjectPage({
   const imageSlides = project.contentBlocks && project.contentBlocks.length > 0
     ? project.contentBlocks
         .filter((block) => block.type === 'image' && !block.content.endsWith(".mp4") && !block.content.endsWith(".webm"))
-        .map((block) => ({ src: block.content }))
+        .map((block) => ({ src: getImageUrl(block.content) }))
     : mediaArray
         .filter((url) => !url.endsWith(".mp4") && !url.endsWith(".webm"))
-        .map((src) => ({ src }));
+        .map((src) => ({ src: getImageUrl(src) }));
 
   const handleImageClick = (index: number) => {
     const imageIndex = mediaArray
@@ -130,7 +131,7 @@ export default function ProjectPage({
                       <div>
                         {block.content.endsWith(".mp4") || block.content.endsWith(".webm") ? (
                           <video
-                            src={block.content}
+                            src={getImageUrl(block.content)}
                             autoPlay
                             loop
                             muted
@@ -139,7 +140,7 @@ export default function ProjectPage({
                           />
                         ) : (
                           <img
-                            src={block.content}
+                            src={getImageUrl(block.content)}
                             alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
                             width={1920}
                             height={1080}
@@ -203,7 +204,7 @@ export default function ProjectPage({
                     <div key={index}>
                       {mediaUrl.endsWith(".mp4") || mediaUrl.endsWith(".webm") ? (
                         <video
-                          src={mediaUrl}
+                          src={getImageUrl(mediaUrl)}
                           autoPlay
                           loop
                           muted
@@ -212,7 +213,7 @@ export default function ProjectPage({
                         />
                       ) : (
                         <img
-                          src={mediaUrl}
+                          src={getImageUrl(mediaUrl)}
                           alt={`${language === "hr" ? (project.titleHr || project.title) : project.title} - ${index + 1}`}
                           width={1920}
                           height={1080}
@@ -228,7 +229,7 @@ export default function ProjectPage({
                 </>
               ) : (
                 <img
-                  src={project.coverImage}
+                  src={getImageUrl(project.coverImage)}
                   alt={language === "hr" ? (project.titleHr || project.title) : project.title}
                   width={1920}
                   height={1080}
@@ -249,7 +250,7 @@ export default function ProjectPage({
           <Lightbox
             open={lightboxOpen}
             close={() => setLightboxOpen(false)}
-            slides={imageSlides.length > 0 ? imageSlides : [{ src: project.coverImage }]}
+            slides={imageSlides.length > 0 ? imageSlides : [{ src: getImageUrl(project.coverImage) }]}
             index={lightboxIndex}
           />
 
@@ -291,7 +292,7 @@ export default function ProjectPage({
                   >
                     <div className="aspect-[4/3] bg-gray-100 relative overflow-hidden mb-3">
                       <img
-                        src={relatedProject.coverImage}
+                        src={getImageUrl(relatedProject.coverImage)}
                         alt={language === "hr" ? (relatedProject.titleHr || relatedProject.title) : relatedProject.title}
                         width={400}
                         height={300}

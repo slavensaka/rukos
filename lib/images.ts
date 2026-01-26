@@ -1,25 +1,24 @@
 /**
- * Image URL utilities for handling local and CDN paths
+ * Image URL utilities for handling Supabase Storage paths
  */
 
-// Commit hash where project images exist (before removal from Git)
-const CDN_COMMIT = 'de36bfe';
-const CDN_BASE = `https://cdn.jsdelivr.net/gh/slavensaka/rukos@${CDN_COMMIT}/public`;
+const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://ooddtraurvxvsxpqectb.supabase.co';
+const SUPABASE_STORAGE_BASE = `${SUPABASE_URL}/storage/v1/object/public/project-images`;
 
 /**
- * Converts local image path to CDN URL
- * @param path - Image path (e.g., "/projects/home_power/slike/image.jpg")
- * @returns CDN URL for project images
+ * Converts local image path to Supabase Storage URL
+ * @param path - Image path (e.g., "/projects/home_power/slike/image.jpg") or full Supabase URL
+ * @returns Supabase Storage URL for project images
  */
 export function getImageUrl(path: string | null | undefined): string {
   if (!path) return '';
 
-  // If already a full URL, return as-is
+  // If already a full URL (Supabase Storage or external), return as-is
   if (path.startsWith('http://') || path.startsWith('https://')) {
     return path;
   }
 
-  // For project images
+  // For legacy project images with relative paths
   if (path.startsWith('/projects/')) {
     // On localhost, use local paths (images exist locally in public/projects/)
     if (typeof window !== 'undefined') {
@@ -29,8 +28,10 @@ export function getImageUrl(path: string | null | undefined): string {
       }
     }
 
-    // On production (Vercel), use CDN (images not deployed to Vercel)
-    return `${CDN_BASE}${path}`;
+    // On production, convert to Supabase Storage URL
+    // Remove leading '/projects/' and convert to storage path
+    const storagePath = path.replace('/projects/', '');
+    return `${SUPABASE_STORAGE_BASE}/${storagePath}`;
   }
 
   return path;

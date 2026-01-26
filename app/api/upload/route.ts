@@ -1,8 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySession } from '@/lib/auth';
-import { mkdir } from 'fs/promises';
-import path from 'path';
+import { supabaseAdmin } from '@/lib/supabase';
 import sharp from 'sharp';
+
+const BUCKET_NAME = 'project-images';
 
 export async function POST(request: NextRequest) {
   try {
@@ -27,18 +28,16 @@ export async function POST(request: NextRequest) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    // Create project directory with 'slike' subfolder if it doesn't exist
-    const projectDir = path.join(process.cwd(), 'public', 'projects', slug, 'slike');
-    await mkdir(projectDir, { recursive: true });
-
     // Generate unique filename (always .webp)
     const timestamp = Date.now();
     const originalNameWithoutExt = file.name.replace(/\.[^/.]+$/, '').replace(/[^a-zA-Z0-9.-]/g, '_');
     const filename = `${timestamp}_${originalNameWithoutExt}.webp`;
-    const filepath = path.join(projectDir, filename);
+
+    // Storage path: slug/slike/filename.webp
+    const storagePath = `${slug}/slike/${filename}`;
 
     // Optimize and convert to WebP
-    await sharp(buffer)
+    const optimizedBuffer = await sharp(buffer)
       .resize(2400, 2400, {
         fit: 'inside',
         withoutEnlargement: true,
@@ -47,12 +46,31 @@ export async function POST(request: NextRequest) {
         quality: 85,
         effort: 6,
       })
-      .toFile(filepath);
+      .toBuffer();
 
-    // Return public URL
-    const publicUrl = `/projects/${slug}/slike/${filename}`;
+    // Upload to Supabase Storage
+    const { data, error } = await supabaseAdmin.storage
+      .from(BUCKET_NAME)
+      .upload(storagePath, optimizedBuffer, {
+        contentType: 'image/webp',
+        upsert: false,
+        cacheControl: '31536000', // 1 year
+      });
 
-    return NextResponse.json({ url: publicUrl });
+    if (error) {
+      console.error('Supabase upload error:', error);
+      return NextResponse.json(
+        { error: 'Failed to upload to storage' },
+        { status: 500 }
+      );
+    }
+
+    // Get public URL
+    const { data: urlData } = supabaseAdmin.storage
+      .from(BUCKET_NAME)
+      .getPublicUrl(storagePath);
+
+    return NextResponse.json({ url: urlData.publicUrl });
   } catch (error) {
     console.error('Upload error:', error);
     return NextResponse.json(

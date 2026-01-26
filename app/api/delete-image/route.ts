@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { verifySession } from '@/lib/auth';
-import fs from 'fs';
-import path from 'path';
+import { supabaseAdmin } from '@/lib/supabase';
+
+const BUCKET_NAME = 'project-images';
 
 export async function POST(request: NextRequest) {
   try {
@@ -17,44 +18,46 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Image URL is required' }, { status: 400 });
     }
 
-    // Extract file path from URL
-    // Example: /projects/studio-rukovanjski/image.webp
-    const urlPath = imageUrl.replace(/^https?:\/\/[^\/]+/, ''); // Remove domain if present
-    const filePath = path.join(process.cwd(), 'public', urlPath);
+    // Check if it's a Supabase Storage URL
+    if (imageUrl.includes('supabase.co/storage')) {
+      // Extract storage path from Supabase Storage URL
+      // Example: https://xxx.supabase.co/storage/v1/object/public/project-images/slug/slike/image.webp
+      const urlParts = imageUrl.split('/storage/v1/object/public/project-images/');
 
-    // Check if we're in a read-only environment (Vercel production)
-    const isReadOnly = process.env.VERCEL === '1' || process.env.NODE_ENV === 'production';
+      if (urlParts.length < 2) {
+        return NextResponse.json({ error: 'Invalid Supabase Storage URL' }, { status: 400 });
+      }
 
-    if (isReadOnly) {
-      // On Vercel/production, filesystem is read-only
-      // Return success but inform that manual deletion is required
+      const storagePath = urlParts[1];
+
+      // Delete from Supabase Storage
+      const { error } = await supabaseAdmin.storage
+        .from(BUCKET_NAME)
+        .remove([storagePath]);
+
+      if (error) {
+        console.error('Supabase delete error:', error);
+        return NextResponse.json(
+          { error: 'Failed to delete from storage', details: error.message },
+          { status: 500 }
+        );
+      }
+
       return NextResponse.json({
         success: true,
-        message: 'Image deletion scheduled. Please manually delete from /public folder and commit changes.',
-        warning: 'Production filesystem is read-only. Manual deletion required.',
-        imageUrl: imageUrl
+        message: 'Image deleted successfully from Supabase Storage'
       });
     }
 
-    // Local development - actually delete the file
-    if (fs.existsSync(filePath)) {
-      fs.unlinkSync(filePath);
-      return NextResponse.json({ success: true, message: 'Image deleted successfully' });
-    } else {
-      return NextResponse.json({ success: true, message: 'Image not found (already deleted)' });
-    }
+    // Legacy: Handle old local paths (for backward compatibility)
+    return NextResponse.json({
+      success: true,
+      message: 'Image URL is not in Supabase Storage, skipping deletion'
+    });
+
   } catch (error) {
     console.error('Delete image error:', error);
-
-    // Check if error is related to read-only filesystem
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    if (errorMessage.includes('EROFS') || errorMessage.includes('read-only')) {
-      return NextResponse.json({
-        success: true,
-        message: 'Production filesystem is read-only. Please manually delete the image from /public folder and commit.',
-        warning: 'Manual deletion required on production'
-      });
-    }
 
     return NextResponse.json(
       { error: 'Failed to delete image', details: errorMessage },
