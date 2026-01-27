@@ -32,7 +32,11 @@ export default function ImageUpload({
       setUploading(true);
 
       try {
+        console.log('[ImageUpload] Starting upload for', acceptedFiles.length, 'files');
+
         const uploadPromises = acceptedFiles.map(async (file) => {
+          console.log('[ImageUpload] Uploading:', file.name, file.size, 'bytes');
+
           const formData = new FormData();
           formData.append('file', file);
           formData.append('slug', slug);
@@ -42,19 +46,26 @@ export default function ImageUpload({
             body: formData,
           });
 
+          console.log('[ImageUpload] Response status:', response.status);
+
           if (!response.ok) {
-            throw new Error('Upload failed');
+            const errorData = await response.json();
+            console.error('[ImageUpload] Upload failed:', errorData);
+            throw new Error(errorData.error || errorData.details || 'Upload failed');
           }
 
           const data = await response.json();
+          console.log('[ImageUpload] Upload successful:', data.url);
           return data.url;
         });
 
         const uploadedUrls = await Promise.all(uploadPromises);
+        console.log('[ImageUpload] All uploads complete:', uploadedUrls);
         onChange([...images, ...uploadedUrls]);
       } catch (err) {
-        setError('Failed to upload images');
-        console.error(err);
+        const errorMessage = err instanceof Error ? err.message : 'Failed to upload images';
+        setError(errorMessage);
+        console.error('[ImageUpload] Error:', err);
       } finally {
         setUploading(false);
       }
