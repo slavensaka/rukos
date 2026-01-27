@@ -110,13 +110,19 @@ export default function ImageUpload({
   };
 
   const handleBrowserSelect = (imageUrl: string) => {
+    console.log('[ImageUpload] handleBrowserSelect called with:', imageUrl);
+    console.log('[ImageUpload] Current images:', images);
+    console.log('[ImageUpload] maxImages:', maxImages);
+
     if (maxImages === 1) {
       // Single image mode - replace
+      console.log('[ImageUpload] Single image mode - replacing with:', imageUrl);
       onChange([imageUrl]);
     } else {
       // Multiple image mode - add if not already present and under limit
       if (!images.includes(imageUrl)) {
         if (images.length < maxImages) {
+          console.log('[ImageUpload] Adding image to array:', imageUrl);
           onChange([...images, imageUrl]);
         } else {
           setError(`Maximum ${maxImages} images allowed`);

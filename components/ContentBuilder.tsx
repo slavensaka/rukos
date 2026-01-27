@@ -14,7 +14,19 @@ interface ContentBuilderProps {
 }
 
 export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilderProps) {
-  const [expandedBlock, setExpandedBlock] = useState<string | null>(null);
+  const [expandedBlocks, setExpandedBlocks] = useState<Set<string>>(new Set());
+
+  const toggleBlock = (id: string) => {
+    setExpandedBlocks(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(id)) {
+        newSet.delete(id);
+      } else {
+        newSet.add(id);
+      }
+      return newSet;
+    });
+  };
 
   const addBlock = (type: 'image' | 'text') => {
     const newBlock: ContentBlock = {
@@ -24,23 +36,31 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
       contentHr: type === 'text' ? '' : undefined,
     };
     onChange([...blocks, newBlock]);
-    setExpandedBlock(newBlock.id);
+    setExpandedBlocks(prev => new Set([...prev, newBlock.id]));
   };
 
   const updateBlock = (id: string, updates: Partial<ContentBlock>) => {
     console.log('[ContentBuilder] Updating block:', id, 'with:', updates);
-    const updatedBlocks = blocks.map(block =>
-      block.id === id ? { ...block, ...updates } : block
-    );
-    console.log('[ContentBuilder] Updated blocks:', updatedBlocks);
+    const updatedBlocks = blocks.map(block => {
+      if (block.id === id) {
+        console.log('[ContentBuilder] OLD block:', block);
+        const updated = { ...block, ...updates };
+        console.log('[ContentBuilder] NEW block:', updated);
+        return updated;
+      }
+      return block;
+    });
+    console.log('[ContentBuilder] ALL Updated blocks:', updatedBlocks);
     onChange(updatedBlocks);
   };
 
   const deleteBlock = (id: string) => {
     onChange(blocks.filter(block => block.id !== id));
-    if (expandedBlock === id) {
-      setExpandedBlock(null);
-    }
+    setExpandedBlocks(prev => {
+      const newSet = new Set(prev);
+      newSet.delete(id);
+      return newSet;
+    });
   };
 
   const moveBlock = (index: number, direction: 'up' | 'down') => {
@@ -130,10 +150,10 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
 
                 <button
                   type="button"
-                  onClick={() => setExpandedBlock(expandedBlock === block.id ? null : block.id)}
+                  onClick={() => toggleBlock(block.id)}
                   className="px-3 py-1 text-xs border border-gray-300 hover:bg-gray-100 transition-colors"
                 >
-                  {expandedBlock === block.id ? 'Collapse' : 'Edit'}
+                  {expandedBlocks.has(block.id) ? 'Collapse' : 'Edit'}
                 </button>
                 <button
                   type="button"
@@ -146,7 +166,7 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
               </div>
 
               {/* Block Content */}
-              {expandedBlock === block.id && (
+              {expandedBlocks.has(block.id) && (
                 <div className="p-4">
                   {block.type === 'image' ? (
                     <div className="space-y-4">
@@ -155,7 +175,9 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
                         <ImageUpload
                           images={block.content ? [sanitizeImageUrl(block.content)] : []}
                           onChange={(images) => {
+                            console.log(`[ContentBuilder] ImageUpload onChange for block ${block.id}:`, images);
                             const sanitizedUrl = sanitizeImageUrl(images[0] || '');
+                            console.log(`[ContentBuilder] Sanitized URL for block ${block.id}:`, sanitizedUrl);
                             updateBlock(block.id, { content: sanitizedUrl });
                           }}
                           slug={slug}
@@ -211,7 +233,7 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
               )}
 
               {/* Block Preview (when collapsed) */}
-              {expandedBlock !== block.id && (
+              {!expandedBlocks.has(block.id) && (
                 <div className="p-4">
                   {block.type === 'image' ? (
                     block.content ? (
