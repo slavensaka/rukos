@@ -221,7 +221,7 @@ export default function ProjectFormModal({
           {/* Slug */}
           <div>
             <label htmlFor="slug" className="block text-sm mb-2">
-              Slug (URL) *
+              Slug (URL) * {project && <span className="text-orange-600">(Cannot be changed)</span>}
             </label>
             <input
               type="text"
@@ -231,11 +231,15 @@ export default function ProjectFormModal({
               onChange={handleChange}
               required
               pattern="[a-z0-9\-]+"
-              className="w-full px-4 py-3 border border-gray-300 text-sm focus:outline-none focus:border-gray-500 transition-colors font-mono"
+              disabled={!!project}
+              className={`w-full px-4 py-3 border border-gray-300 text-sm focus:outline-none focus:border-gray-500 transition-colors font-mono ${
+                project ? 'bg-gray-100 cursor-not-allowed' : ''
+              }`}
               placeholder="project-slug"
             />
             <p className="text-xs text-gray-500 mt-1">
               URL: /projects/{formData.slug}
+              {project && <span className="text-orange-600 block mt-1">⚠️ Slug is based on directory structure and cannot be modified after creation</span>}
             </p>
           </div>
 
