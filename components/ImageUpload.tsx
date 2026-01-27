@@ -61,7 +61,9 @@ export default function ImageUpload({
 
         const uploadedUrls = await Promise.all(uploadPromises);
         console.log('[ImageUpload] All uploads complete:', uploadedUrls);
-        onChange([...images, ...uploadedUrls]);
+        const newImages = [...images, ...uploadedUrls];
+        console.log('[ImageUpload] Calling onChange with:', newImages);
+        onChange(newImages);
       } catch (err) {
         const errorMessage = err instanceof Error ? err.message : 'Failed to upload images';
         setError(errorMessage);

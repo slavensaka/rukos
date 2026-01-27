@@ -28,9 +28,12 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
   };
 
   const updateBlock = (id: string, updates: Partial<ContentBlock>) => {
-    onChange(blocks.map(block =>
+    console.log('[ContentBuilder] Updating block:', id, 'with:', updates);
+    const updatedBlocks = blocks.map(block =>
       block.id === id ? { ...block, ...updates } : block
-    ));
+    );
+    console.log('[ContentBuilder] Updated blocks:', updatedBlocks);
+    onChange(updatedBlocks);
   };
 
   const deleteBlock = (id: string) => {
@@ -212,9 +215,27 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
                 <div className="p-4">
                   {block.type === 'image' ? (
                     block.content ? (
-                      <img src={getImageUrl(block.content)} alt="" className="max-h-32 object-contain" />
+                      <div>
+                        <img
+                          src={getImageUrl(block.content)}
+                          alt=""
+                          className="max-h-32 object-contain"
+                          onError={(e) => {
+                            console.error('[ContentBuilder] Image load error:', block.content);
+                            console.error('[ContentBuilder] Transformed URL:', getImageUrl(block.content));
+                          }}
+                          onLoad={() => {
+                            console.log('[ContentBuilder] Image loaded successfully:', getImageUrl(block.content));
+                          }}
+                        />
+                        <div className="text-xs text-gray-400 mt-1 break-all">
+                          {getImageUrl(block.content).substring(0, 80)}...
+                        </div>
+                      </div>
                     ) : (
-                      <div className="text-sm text-gray-500 italic">No image uploaded</div>
+                      <div className="text-sm text-gray-500 italic">
+                        No image uploaded (content is: {JSON.stringify(block.content)})
+                      </div>
                     )
                   ) : (
                     <div
