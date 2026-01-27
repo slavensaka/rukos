@@ -20,12 +20,17 @@ export function getImageUrl(path: string | null | undefined): string {
 
   // For legacy project images with relative paths
   if (path.startsWith('/projects/')) {
+    // Check if we're in development/localhost environment
+    // Use NODE_ENV for server-side, window.location for client-side
+    const isLocalhost =
+      process.env.NODE_ENV === 'development' ||
+      (typeof window !== 'undefined' &&
+        (window.location.hostname === 'localhost' ||
+         window.location.hostname === '127.0.0.1'));
+
     // On localhost, use local paths (images exist locally in public/projects/)
-    if (typeof window !== 'undefined') {
-      const hostname = window.location.hostname;
-      if (hostname === 'localhost' || hostname === '127.0.0.1') {
-        return path;
-      }
+    if (isLocalhost) {
+      return path;
     }
 
     // On production, convert to Supabase Storage URL
