@@ -5,6 +5,7 @@ import { FaTimes } from 'react-icons/fa';
 import ContentBuilder from '@/components/ContentBuilder';
 import ImageUpload from '@/components/ImageUpload';
 import { Project, ContentBlock } from '@/lib/supabase';
+import { sanitizeImageUrl } from '@/lib/images';
 
 interface ProjectFormModalProps {
   project: Project | null;
@@ -121,16 +122,30 @@ export default function ProjectFormModal({
     setSaving(true);
 
     try {
+      // Sanitize coverImage URL (remove any HTML tags)
+      const sanitizedCoverImage = sanitizeImageUrl(coverImage);
+
+      // Sanitize all content blocks
+      const sanitizedContentBlocks = contentBlocks.map(block => {
+        if (block.type === 'image') {
+          return {
+            ...block,
+            content: sanitizeImageUrl(block.content),
+          };
+        }
+        return block;
+      });
+
       // Extract all images from content blocks for media array
-      const mediaImages = contentBlocks
+      const mediaImages = sanitizedContentBlocks
         .filter(block => block.type === 'image' && block.content)
         .map(block => block.content);
 
       const payload = {
         ...formData,
-        coverImage,
+        coverImage: sanitizedCoverImage,
         media: mediaImages,
-        contentBlocks,
+        contentBlocks: sanitizedContentBlocks,
       };
 
       const url = project ? `/api/projects/${project.id}` : '/api/projects';
@@ -247,8 +262,11 @@ export default function ProjectFormModal({
           <div>
             <label className="block text-sm mb-2">Cover Image *</label>
             <ImageUpload
-              images={coverImage ? [coverImage] : []}
-              onChange={(images) => setCoverImage(images[0] || '')}
+              images={coverImage ? [sanitizeImageUrl(coverImage)] : []}
+              onChange={(images) => {
+                const sanitizedUrl = sanitizeImageUrl(images[0] || '');
+                setCoverImage(sanitizedUrl);
+              }}
               slug={formData.slug || 'temp'}
               maxImages={1}
             />

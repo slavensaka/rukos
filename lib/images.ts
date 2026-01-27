@@ -48,3 +48,24 @@ export function getImageUrl(path: string | null | undefined): string {
 export function getImageUrls(paths: (string | null | undefined)[]): string[] {
   return paths.map(getImageUrl);
 }
+
+/**
+ * Strips HTML tags from URLs that may have been accidentally wrapped
+ * Example: "<p>https://example.com/image.jpg</p>" -> "https://example.com/image.jpg"
+ */
+export function sanitizeImageUrl(url: string | null | undefined): string {
+  if (!url) return '';
+
+  // Remove HTML tags
+  const withoutTags = url.replace(/<[^>]*>/g, '').trim();
+
+  // Decode HTML entities
+  const decoded = withoutTags
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#039;/g, "'");
+
+  return decoded;
+}

@@ -5,7 +5,7 @@ import { FaPlus, FaTrash, FaGripVertical, FaImage, FaAlignLeft, FaArrowUp, FaArr
 import RichTextEditor from './RichTextEditor';
 import ImageUpload from './ImageUpload';
 import { ContentBlock } from '@/lib/supabase';
-import { getImageUrl } from '@/lib/images';
+import { getImageUrl, sanitizeImageUrl } from '@/lib/images';
 
 interface ContentBuilderProps {
   blocks: ContentBlock[];
@@ -150,8 +150,11 @@ export default function ContentBuilder({ blocks, onChange, slug }: ContentBuilde
                       <div>
                         <label className="block text-sm mb-2">Upload Image</label>
                         <ImageUpload
-                          images={block.content ? [block.content] : []}
-                          onChange={(images) => updateBlock(block.id, { content: images[0] || '' })}
+                          images={block.content ? [sanitizeImageUrl(block.content)] : []}
+                          onChange={(images) => {
+                            const sanitizedUrl = sanitizeImageUrl(images[0] || '');
+                            updateBlock(block.id, { content: sanitizedUrl });
+                          }}
                           slug={slug}
                           maxImages={1}
                         />
