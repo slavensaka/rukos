@@ -2,8 +2,9 @@
 
 import { useCallback, useState } from 'react';
 import { useDropzone } from 'react-dropzone';
-import { FaUpload, FaTimes, FaImage } from 'react-icons/fa';
+import { FaUpload, FaTimes, FaImage, FaCloudUploadAlt, FaFolderOpen } from 'react-icons/fa';
 import { getImageUrl } from '@/lib/images';
+import ImageBrowser from './ImageBrowser';
 
 interface ImageUploadProps {
   images: string[];
@@ -11,6 +12,8 @@ interface ImageUploadProps {
   slug: string;
   maxImages?: number;
 }
+
+type TabType = 'upload' | 'browse';
 
 export default function ImageUpload({
   images,
@@ -20,6 +23,7 @@ export default function ImageUpload({
 }: ImageUploadProps) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState('');
+  const [activeTab, setActiveTab] = useState<TabType>('upload');
 
   const onDrop = useCallback(
     async (acceptedFiles: File[]) => {
@@ -105,39 +109,103 @@ export default function ImageUpload({
     onChange(newImages);
   };
 
+  const handleBrowserSelect = (imageUrl: string) => {
+    if (maxImages === 1) {
+      // Single image mode - replace
+      onChange([imageUrl]);
+    } else {
+      // Multiple image mode - add if not already present and under limit
+      if (!images.includes(imageUrl)) {
+        if (images.length < maxImages) {
+          onChange([...images, imageUrl]);
+        } else {
+          setError(`Maximum ${maxImages} images allowed`);
+        }
+      }
+    }
+  };
+
   return (
     <div className="space-y-4">
-      {/* Upload Zone */}
-      <div
-        {...getRootProps()}
-        className={`border-2 border-dashed rounded p-8 text-center cursor-pointer transition-colors ${
-          isDragActive
-            ? 'border-blue-500 bg-blue-50'
-            : 'border-gray-300 hover:border-gray-400'
-        } ${uploading || images.length >= maxImages ? 'opacity-50 cursor-not-allowed' : ''}`}
-      >
-        <input {...getInputProps()} />
-        <FaUpload className="mx-auto text-4xl text-gray-400 mb-4" />
-        {uploading ? (
-          <p className="text-sm text-gray-600">Uploading...</p>
-        ) : isDragActive ? (
-          <p className="text-sm text-blue-600">Drop images here...</p>
-        ) : (
-          <div>
-            <p className="text-sm text-gray-600 mb-2">
-              Drag & drop images here, or click to select
-            </p>
-            <p className="text-xs text-gray-400">
-              {images.length}/{maxImages} images uploaded
-            </p>
-          </div>
-        )}
+      {/* Tab Navigation */}
+      <div className="flex border-b border-gray-200">
+        <button
+          type="button"
+          onClick={() => setActiveTab('upload')}
+          className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors ${
+            activeTab === 'upload'
+              ? 'border-blue-500 text-blue-600'
+              : 'border-transparent text-gray-600 hover:text-gray-800'
+          }`}
+        >
+          <FaCloudUploadAlt />
+          Upload New
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('browse')}
+          className={`flex items-center gap-2 px-4 py-2 border-b-2 transition-colors ${
+            activeTab === 'browse'
+              ? 'border-blue-500 text-blue-600'
+              : 'border-transparent text-gray-600 hover:text-gray-800'
+          }`}
+        >
+          <FaFolderOpen />
+          Select Existing
+        </button>
       </div>
 
-      {error && (
-        <div className="text-sm text-red-600 bg-red-50 border border-red-200 px-4 py-2 rounded">
-          {error}
-        </div>
+      {/* Tab Content */}
+      {activeTab === 'upload' ? (
+        <>
+          {/* Upload Zone */}
+          <div
+            {...getRootProps()}
+            className={`border-2 border-dashed rounded p-8 text-center cursor-pointer transition-colors ${
+              isDragActive
+                ? 'border-blue-500 bg-blue-50'
+                : 'border-gray-300 hover:border-gray-400'
+            } ${uploading || images.length >= maxImages ? 'opacity-50 cursor-not-allowed' : ''}`}
+          >
+            <input {...getInputProps()} />
+            <FaUpload className="mx-auto text-4xl text-gray-400 mb-4" />
+            {uploading ? (
+              <p className="text-sm text-gray-600">Uploading...</p>
+            ) : isDragActive ? (
+              <p className="text-sm text-blue-600">Drop images here...</p>
+            ) : (
+              <div>
+                <p className="text-sm text-gray-600 mb-2">
+                  Drag & drop images here, or click to select
+                </p>
+                <p className="text-xs text-gray-400">
+                  {images.length}/{maxImages} images uploaded
+                </p>
+              </div>
+            )}
+          </div>
+
+          {error && (
+            <div className="text-sm text-red-600 bg-red-50 border border-red-200 px-4 py-2 rounded">
+              {error}
+            </div>
+          )}
+        </>
+      ) : (
+        <>
+          {/* Browse Existing Images */}
+          <ImageBrowser
+            slug={slug}
+            selectedImage={images.length > 0 ? images[0] : null}
+            onSelect={handleBrowserSelect}
+          />
+
+          {error && (
+            <div className="text-sm text-red-600 bg-red-50 border border-red-200 px-4 py-2 rounded">
+              {error}
+            </div>
+          )}
+        </>
       )}
 
       {/* Image Preview Grid */}
